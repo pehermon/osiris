@@ -1,0 +1,8 @@
+{
+  "name": "osiris-engine",
+  "private": true,
+  "type": "module",
+  "description": "Osiris's own API routes, bundled to run on the phone instead of on a server",
+  "scripts": { "build": "node build.mjs", "test": "OSIRIS_DEV=1 node build.mjs dist-dev && node test/run.mjs", "live": "node build.mjs && node test/run.mjs live" },
+  "devDependencies": { "@noble/hashes": "1.8.0", "buffer": "6.0.3", "esbuild": "0.25.12", "events": "3.3.0", "fflate": "0.8.2", "playwright-core": "1.57.0" }
+}

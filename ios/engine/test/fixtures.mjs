@@ -1,0 +1,29 @@
+import { deflateRawSync } from 'node:zlib';
+
+const b64 = s => Buffer.from(s).toString('base64');
+const reply = (r, body, type = 'application/json') => ({ status: 200, headers: { 'content-type': type }, body: b64(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body)), url: r.url });
+
+const now = Date.now();
+const quake = (id, mag, lng, lat) => ({ id, geometry: { coordinates: [lng, lat, 10] }, properties: { mag, place: 'Mona Passage', time: now - 3.6e6, url: 'https://earthquake.usgs.gov/x', type: 'earthquake' } });
+
+/** A one-file zip, the shape GDELT publishes. */
+function zip(name, text) {
+  const data = deflateRawSync(Buffer.from(text)), h = Buffer.alloc(30);
+  h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt16LE(8, 8);
+  h.writeUInt32LE(data.length, 18); h.writeUInt32LE(Buffer.byteLength(text), 22); h.writeUInt16LE(name.length, 26);
+  return Buffer.concat([h, Buffer.from(name), data]);
+}
+const stamp = new Date(now).toISOString().replace(/\D/g, '').slice(0, 14);
+const gdelt = (() => { const c = Array(61).fill(''); c[0] = '1'; c[1] = stamp.slice(0, 8); c[26] = '190'; c[28] = '19'; c[29] = '4'; c[30] = '-10'; c[31] = '9'; c[32] = '3'; c[33] = '9'; c[34] = '-5'; c[52] = 'Kharkiv, Ukraine'; c[53] = 'UP'; c[56] = '50'; c[57] = '36.25'; c[59] = stamp; c[60] = 'https://news.example/a'; return c.join('\t') + '\n'; })();
+
+export async function fixture(r) {
+  const u = r.url;
+  if (u.includes('earthquake.usgs.gov')) return reply(r, { features: [quake('a', 6.1, -67.9, 18.4), quake('b', 2.7, -68, 18)] });
+  if (u.includes('opendata.adsb.fi') && u.endsWith('/mil')) return reply(r, { ac: [{ hex: 'ae1', flight: 'RCH123', t: 'C17', lat: 30, lon: -60, alt_baro: 31000, gs: 440, track: 80, dbFlags: 1 }] });
+  if (u.includes('opensky-network.org')) return reply(r, { states: [['4b1', 'SWR123 ', 'CH', 0, 0, 8.5, 47.4, 10000, false, 230, 90, 0, null, 10000, '1000', false, 0, 5], ...Array.from({ length: 101 }, (_, i) => [`x${i}`, '', '', 0, 0, null, null])] });
+  if (u.includes('feeds.bbci.co.uk')) return reply(r, `<rss><channel><item><title>Missile strike hits power plant in Kharkiv</title><description>Officials in Ukraine report damage.</description><link>https://bbc.example/1</link><pubDate>${new Date(now - 6e5).toUTCString()}</pubDate></item></channel></rss>`, 'application/xml');
+  if (u.includes('lastupdate.txt')) return reply(r, `100 abc http://data.gdeltproject.org/gdeltv2/${stamp}.export.CSV.zip\n`, 'text/plain');
+  if (u.endsWith('.export.CSV.zip')) return reply(r, zip('a.CSV', gdelt), 'application/zip');
+  if (u.includes('HANG')) return new Promise(() => {});
+  return { status: 0, headers: {}, body: '', url: u, error: 'offline' };
+}
