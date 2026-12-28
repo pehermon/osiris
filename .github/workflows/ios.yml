@@ -57,30 +57,35 @@ jobs:
         uses: actions/upload-artifact@v4
         with: { name: report-sources, path: "*.txt", retention-days: 7 }
 
-  # GitHub gives up on a Mac job after 15 minutes without a free machine, so ask up to four times.
+  # GitHub gives up on a Mac job after 15 minutes without a free machine, and calls that a success
+  # here, so each round asks for two kinds of Mac and the next round runs only if neither started.
   mac-1:
     needs: [engine, core]
+    strategy: { fail-fast: false, matrix: { runner: [macos-15-intel, macos-15] } }
     uses: ./.github/workflows/mac.yml
-    with: { runner: macos-15-intel }
+    with: { runner: "${{ matrix.runner }}" }
   mac-2:
     needs: [mac-1]
-    if: "!cancelled() && needs.mac-1.result == 'cancelled'"
+    if: "!cancelled() && needs.mac-1.result != 'skipped' && needs.mac-1.outputs.started != 'yes'"
+    strategy: { fail-fast: false, matrix: { runner: [macos-15-intel, macos-15] } }
     uses: ./.github/workflows/mac.yml
-    with: { runner: macos-15 }
+    with: { runner: "${{ matrix.runner }}" }
   mac-3:
     needs: [mac-2]
-    if: "!cancelled() && needs.mac-2.result == 'cancelled'"
+    if: "!cancelled() && needs.mac-2.result != 'skipped' && needs.mac-2.outputs.started != 'yes'"
+    strategy: { fail-fast: false, matrix: { runner: [macos-15-intel, macos-15] } }
     uses: ./.github/workflows/mac.yml
-    with: { runner: macos-15-intel }
+    with: { runner: "${{ matrix.runner }}" }
   mac-4:
     needs: [mac-3]
-    if: "!cancelled() && needs.mac-3.result == 'cancelled'"
+    if: "!cancelled() && needs.mac-3.result != 'skipped' && needs.mac-3.outputs.started != 'yes'"
+    strategy: { fail-fast: false, matrix: { runner: [macos-15-intel, macos-15] } }
     uses: ./.github/workflows/mac.yml
-    with: { runner: macos-15 }
+    with: { runner: "${{ matrix.runner }}" }
 
   publish:
     needs: [mac-1, mac-2, mac-3, mac-4]
-    if: "!cancelled() && contains(needs.*.result, 'success')"
+    if: "!cancelled() && contains(needs.*.outputs.built, 'yes')"
     runs-on: ubuntu-latest
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:

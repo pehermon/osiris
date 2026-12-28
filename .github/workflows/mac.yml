@@ -5,6 +5,9 @@ on:
   workflow_call:
     inputs:
       runner: { type: string, required: true }
+    outputs:
+      started: { value: "${{ jobs.mac.outputs.started }}" }
+      built: { value: "${{ jobs.mac.outputs.built }}" }
 
 env:
   DEVELOPER_DIR: /Applications/Xcode_26.1.1.app/Contents/Developer
@@ -13,7 +16,12 @@ jobs:
   mac:
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 60
+    outputs:
+      started: ${{ steps.started.outputs.started }}
+      built: ${{ steps.built.outputs.built }}
     steps:
+      - id: started
+        run: echo "started=yes" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: engine, path: ios/engine/dist }
@@ -34,10 +42,12 @@ jobs:
           node ios/source.mjs "$GITHUB_REPOSITORY" "1.0.${{ github.run_number }}" "$(stat -f %z out/Osiris.ipa)" out/source.json
           rm -rf out/Payload; ls -la out
       - uses: actions/upload-artifact@v4
-        with: { name: app, path: out, retention-days: 14 }
+        with: { name: app, path: out, retention-days: 14, overwrite: true }
+      - id: built
+        run: echo "built=yes" >> "$GITHUB_OUTPUT"
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: report-build, path: build.txt, retention-days: 7 }
+        with: { name: report-build, path: build.txt, retention-days: 7, overwrite: true }
       - name: Walk through the app
         continue-on-error: true
         run: |
@@ -56,7 +66,7 @@ jobs:
           grep -q "TEST SUCCEEDED" ../screens.txt
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: report-screens, path: "shots/[0-9]*.png", retention-days: 7 }
+        with: { name: report-screens, path: "shots/[0-9]*.png", retention-days: 7, overwrite: true }
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: report-screens-log, path: screens.txt, retention-days: 7 }
+        with: { name: report-screens-log, path: screens.txt, retention-days: 7, overwrite: true }
