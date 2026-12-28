@@ -52,12 +52,12 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci --ignore-scripts && npm ci --prefix ios/engine
       - run: npm run live --prefix ios/engine | tee live.txt
-      - run: node ios/engine/test/run.mjs cameras cameras.json | tee cameras.txt
+      - run: node ios/engine/test/run.mjs cameras cameras.json.gz | tee cameras.txt
       - if: always()
         run: cat live.txt cameras.txt >> "$GITHUB_STEP_SUMMARY" || true
       - run: |
           gh release view cameras --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create cameras --repo "$GITHUB_REPOSITORY" --latest=false --title "Camera list" --notes "The public cameras the app shows, collected from their operators."
-          gh release upload cameras cameras.json --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload cameras cameras.json.gz --clobber --repo "$GITHUB_REPOSITORY"
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: report-sources, path: "*.txt", retention-days: 7 }

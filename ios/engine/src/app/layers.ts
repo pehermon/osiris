@@ -1,3 +1,4 @@
+import { gunzipSync, strFromU8 } from 'fflate';
 import { host } from '../shims/host';
 import * as air from './air';
 import * as sea from './ships';
@@ -116,7 +117,7 @@ const SOURCES: Record<string, Source> = {
   },
 
   cctv: {
-    ttl: 6 * 3600_000, keep: true,
+    ttl: 24 * 3600_000, keep: true,
     fetch: cameras,
     item: r => base(str(r.id), str(r.name) || 'Camera', line(r.city, country(r.country)), 'camera', at(r.lat, r.lng), { rank: r.stream_url ? 2 : 1 }),
     detail(r) {
@@ -196,7 +197,8 @@ async function cameras(): Promise<Raw[]> {
   if (from) {
     try {
       const res = await fetch(from, { signal: AbortSignal.timeout(40_000) });
-      const body = res.ok ? await res.json() : null;
+      const packed = res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
+      const body = packed && JSON.parse(strFromU8(packed[0] === 0x1f && packed[1] === 0x8b ? gunzipSync(packed) : packed));
       if (body?.cameras?.length > 100) return body.cameras;
     } catch { /* fall through to the operators */ }
   }

@@ -40,7 +40,7 @@ import Security
     var environment: [String: String] {
         var env = values.filter { k, _ in Self.keys.contains { $0.id == k } }
         if let repo = Bundle.main.object(forInfoDictionaryKey: "OsirisRepository") as? String, repo.contains("/"), !repo.contains("$") {
-            env["CAMERAS_URL"] = "https://github.com/\(repo)/releases/download/cameras/cameras.json"
+            env["CAMERAS_URL"] = "https://github.com/\(repo)/releases/download/cameras/cameras.json.gz"
         }
         return env
     }

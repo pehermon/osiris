@@ -1,4 +1,4 @@
-import { deflateRawSync } from 'node:zlib';
+import { deflateRawSync, gzipSync } from 'node:zlib';
 
 const b64 = s => Buffer.from(s).toString('base64');
 const reply = (r, body, type = 'application/json') => ({ status: 200, headers: { 'content-type': type }, body: b64(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body)), url: r.url });
@@ -24,6 +24,7 @@ const plane = (hex, flight, t, lat, lon, more) => ({ hex, flight, t, lat, lon, r
 
 export async function fixture(r) {
   const u = r.url;
+  if (u.includes('cameras.test')) return reply(r, gzipSync(JSON.stringify({ cameras: Array.from({ length: 200 }, (_, i) => ({ id: `t${i}`, name: `A${i}`, lat: 52.5 + i / 1000, lng: 4.5 + i / 1000, feed_url: 'https://cameras.test/a.jpg' })) })), 'application/octet-stream');
   if (u.includes('celestrak.org')) return reply(r, orbits, 'text/csv');
   if (u.includes('/api/v2/lat/')) return reply(r, { ac: [plane('34610a', 'IBE6500 ', 'A333', 18.6, -69.5, {}), plane('e80444', 'N425RS', 'C172', 18.5, -69.8, { gs: 100, alt_baro: 3000, squawk: '7700' })] });
   if (u.includes('/api/v2/hex/34610a') || u.includes('/api/v2/callsign/IBE6500')) return reply(r, { ac: [plane('34610a', 'IBE6500 ', 'A333', 30, -40, {})] });

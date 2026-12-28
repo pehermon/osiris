@@ -2,11 +2,12 @@
  * Runs the bundled engine in a real browser page with a stand-in for the phone.
  * `node test/run.mjs`        offline: small recorded answers, checks the plumbing.
  * `node test/run.mjs live`   asks the real sources and reports which answer.
- * `node test/run.mjs cameras out.json`  collects every operator's cameras, for the copy the app downloads.
+ * `node test/run.mjs cameras out.json.gz`  collects every operator's cameras, for the copy the app downloads.
  */
 import { chromium } from 'playwright-core';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { gzipSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fixture } from './fixtures.mjs';
@@ -73,7 +74,7 @@ if (process.argv[2] === 'cameras') {
   }));
   console.log(`${all.size} cameras from ${regions.length - quiet.length} of ${regions.length} operators; no answer from: ${quiet.join(', ') || 'none'}`);
   if (all.size < 100) process.exitCode = 1;
-  else writeFileSync(process.argv[3], JSON.stringify({ at: Date.now(), cameras: [...all.values()] }));
+  else writeFileSync(process.argv[3], gzipSync(JSON.stringify({ at: Date.now(), cameras: [...all.values()] })));
 } else if (live) {
   const paths = process.env.ONLY ? process.env.ONLY.split(',') : ['earthquakes', 'flights', 'fires', 'weather', 'news', 'conflicts', 'satellites', 'gdelt', 'gdelt-events', 'frontlines', 'space-weather', 'markets', 'country-risk', 'infrastructure', 'maritime', 'live-news', 'cyber-threats', 'cyber-attacks', 'malware', 'rain', 'wind', 'transit?bbox=-71.3,42.2,-70.9,42.5', 'crypto', 'chain/daily', 'scm-suppliers', 'osint/dns?domain=example.com', 'osint/whois?domain=example.com', 'osint/certs?domain=example.com', 'osint/ip?ip=1.1.1.1', 'osint/cve?cve=CVE-2021-44228', 'osint/sanctions?query=rosneft', 'osint/portscan?target=1.1.1.1', 'osint/bgp?query=AS13335', 'osint/threats?query=1.1.1.1', 'osint/crypto?address=1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa', 'air-quality?lat=18.48&lng=-69.93', 'region-dossier?lat=18.48&lng=-69.93', 'flight-route?callsign=IBE6500&lat=30&lng=-40&speed=480', 'cctv?region=netherlands,texas,utah'];
   const rows = await Promise.all(paths.map(async p => {
@@ -140,6 +141,11 @@ if (process.argv[2] === 'cameras') {
 
   const c = await ask('/api/cctv?region=nl-webcams,public-webcams,south-africa,mississippi');
   check('cameras', c.data.cameras?.length > 100, JSON.stringify(c).slice(0, 200));
+
+  await page.evaluate(() => globalThis.osiris.configure({ CAMERAS_URL: 'https://cameras.test/cameras.json.gz' }));
+  const cams = await call('layer', { key: 'cctv', view: { west: 4, south: 52, east: 5, north: 53, zoom: 9 } });
+  check('the packed camera list', cams.ok?.total === 200 && cams.ok.shown > 0, JSON.stringify(cams).slice(0, 200));
+  await page.evaluate(() => globalThis.osiris.configure({}));
 
   const nuc = await ask('/api/infrastructure');
   check('sites', Object.values(nuc.data).some(v => Array.isArray(v) && v.length > 50));
