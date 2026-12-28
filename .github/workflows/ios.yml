@@ -64,7 +64,7 @@ jobs:
 
   app:
     needs: [engine, core]
-    runs-on: macos-26
+    runs-on: macos-15-intel
     outputs: { version: "${{ steps.v.outputs.version }}" }
     steps:
       - uses: actions/checkout@v4
@@ -93,7 +93,7 @@ jobs:
 
   screens:
     needs: [engine]
-    runs-on: macos-15
+    runs-on: macos-15-intel
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
