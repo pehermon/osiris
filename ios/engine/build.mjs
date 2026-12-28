@@ -51,6 +51,13 @@ const swap = {
     b.onLoad({ filter: /src\/app\/api\/(flights|satellites)\/route\.ts$/ }, a => ({
       contents: `${readFileSync(a.path, 'utf8')}\nexport { ${SHARE[relative(api, a.path)]} };\n`, loader: 'ts', resolveDir: dirname(a.path),
     }));
+    // The website counts its visitors' requests so that strangers cannot wear its server out.
+    // Here the only visitor is the phone's owner; the sources' own limits still apply.
+    b.onLoad({ filter: /src\/lib\/ssrf-guard\.ts$/ }, a => {
+      const text = readFileSync(a.path, 'utf8'), was = 'export function isRateLimited(';
+      if (!text.includes(was)) return { errors: [{ text: 'isRateLimited has moved' }] };
+      return { contents: `${text.replace(was, 'function visitorsLimited(')}\nexport const isRateLimited = (..._: unknown[]) => false;\nvoid visitorsLimited;\n`, loader: 'ts', resolveDir: dirname(a.path) };
+    });
     b.onResolve({ filter: /stealthFetch$/ }, () => ({ path: shim('stealth-fetch') }));
     b.onResolve({ filter: /^@\// }, a => {
       const base = join(root, 'src', a.path.slice(2));

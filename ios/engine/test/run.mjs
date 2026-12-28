@@ -94,6 +94,10 @@ if (process.argv[2] === 'cameras') {
     ['feed', 'feed', {}], ['dossier', 'dossier', { lat: 18.48, lng: -69.93 }], ['passes', 'passes', { id: '25544', lat: 18.48, lng: -69.93 }],
   ];
   const answers = {};
+  for (const u of ['https://opendata.adsb.fi/api/v2/mil', 'https://nowcoast.noaa.gov/geoserver/satellite/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=global_longwave_imagery_mosaic&STYLES=&SRS=EPSG:3857&BBOX=-10018754,0,0,10018754&WIDTH=256&HEIGHT=256&FORMAT=image/png&TRANSPARENT=true', 'https://tiles.openfreemap.org/planet', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/2/1/1', 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/3/3/3.png']) {
+    const r = await fetch(u, { headers: { 'user-agent': 'Osiris-iOS/1.0' } }).then(async x => `${x.status} ${x.headers.get('content-type')} ${(await x.arrayBuffer()).byteLength} bytes`, e => String(e));
+    console.log(`GET ${u.slice(0, 70)} ${r}`);
+  }
   await Promise.all(Array.from({ length: 6 }, async () => {
     for (let j; (j = jobs.shift());) {
       const t = Date.now();

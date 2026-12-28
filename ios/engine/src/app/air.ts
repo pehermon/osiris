@@ -80,12 +80,25 @@ function circles(v: View): Point[] {
   return [[1, -1], [1, 1], [-1, -1], [-1, 1]].map(([a, b]) => ({ lat: c.lat + a * dy, lng: c.lng + b * dx }));
 }
 
+/** Military aircraft come from a list of their own, wherever they are. */
+let mil: Promise<void> | null = null;
+function military(): Promise<void> {
+  if (!mil && Date.now() - milAt > 45_000) {
+    milAt = Date.now();
+    mil = ask('mil').then(a => { take(a, 'adsb.fi'); state.at = Date.now(); }).catch(e => { state.note = said(e); }).finally(() => { mil = null; });
+  }
+  return mil ?? Promise.resolve();
+}
+
 let running: Promise<void> | null = null;
-export function refresh(v: View, classes: Set<Class>): Promise<void> {
+export async function refresh(v: View, classes: Set<Class>): Promise<void> {
+  // An answer already on its way for the airliners must not make this list wait its turn.
+  await Promise.all([area(v), classes.has('military') ? military() : null]);
+}
+function area(v: View): Promise<void> {
   running ??= (async () => {
     const now = Date.now(), r = reach(v);
     const jobs: Promise<unknown>[] = [];
-    if (classes.has('military') && now - milAt > 45_000) { milAt = now; jobs.push(ask('mil').then(a => take(a, 'adsb.fi'))); }
     if (r <= 950) {
       const c = middle(v), key = `${c.lat.toFixed(1)},${c.lng.toFixed(1)},${Math.round(Math.log2(r) * 2)}`;
       const cs = circles(v);
