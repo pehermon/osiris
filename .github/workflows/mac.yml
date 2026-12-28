@@ -1,0 +1,62 @@
+name: Build and walk through on a Mac
+
+# Called by ios.yml, which asks again when GitHub has no Mac free.
+on:
+  workflow_call:
+    inputs:
+      runner: { type: string, required: true }
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_26.1.1.app/Contents/Developer
+
+jobs:
+  mac:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: engine, path: ios/engine/dist }
+      - name: Make the Xcode project
+        run: |
+          curl -fsSL --retry 3 -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.zip
+          echo "a2e905fb68446e9bb4008cdfe2e13e3f176d0cbcca828b71770f8e53fca91b73  /tmp/xcodegen.zip" | shasum -a 256 -c
+          unzip -q /tmp/xcodegen.zip -d /tmp && cd ios && /tmp/xcodegen/bin/xcodegen generate
+      - name: Build
+        run: |
+          set -o pipefail
+          cd ios && xcodebuild -project Osiris.xcodeproj -scheme Osiris -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" MARKETING_VERSION=1.0.${{ github.run_number }} CURRENT_PROJECT_VERSION=${{ github.run_number }} OSIRIS_REPOSITORY=${{ github.repository }} build 2>&1 | tee ../build.txt | grep -E "error:|warning: .*\.swift|BUILD" || { grep -E "error" ../build.txt | sort -u | head -80; exit 1; }
+      - name: Pack
+        run: |
+          mkdir -p out/Payload && cp -R ios/build/Build/Products/Release-iphoneos/Osiris.app out/Payload/
+          (cd out && zip -qry Osiris.ipa Payload) && cp ios/App/Assets.xcassets/AppIcon.appiconset/icon.png out/icon.png
+          node ios/source.mjs "$GITHUB_REPOSITORY" "1.0.${{ github.run_number }}" "$(stat -f %z out/Osiris.ipa)" out/source.json
+          rm -rf out/Payload; ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: app, path: out, retention-days: 14 }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: report-build, path: build.txt, retention-days: 7 }
+      - name: Walk through the app
+        continue-on-error: true
+        run: |
+          xcrun simctl list devices available | grep -A12 "iOS 26.1" | head -14
+          cd ios && xcodebuild -project Osiris.xcodeproj -scheme Osiris -destination 'platform=iOS Simulator,name=iPhone 16,OS=26.1' -derivedDataPath build -resultBundlePath run.xcresult OSIRIS_REPOSITORY=${{ github.repository }} test > ../screens.txt 2>&1 || true
+          grep -E "error:|Test Case|TEST" ../screens.txt | tail -60
+          xcrun xcresulttool export attachments --path run.xcresult --output-path ../shots || true
+          cd ../shots && python3 -c "
+          import json,os
+          for t in json.load(open('manifest.json')):
+            for a in t['attachments']:
+              n=a['suggestedHumanReadableName'].split('_')[0]
+              if n[:2].isdigit(): os.rename(a['exportedFileName'],n+'.png')
+          " || true
+          for f in *.png; do sips -Z 1100 "$f" >/dev/null; done; ls
+          grep -q "TEST SUCCEEDED" ../screens.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: report-screens, path: "shots/[0-9]*.png", retention-days: 7 }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: report-screens-log, path: screens.txt, retention-days: 7 }
