@@ -61,7 +61,7 @@ extension EngineHost: WKScriptMessageHandlerWithReply {
             Task { replyHandler(await job.value, nil); fetches[ask.id] = nil }
         case "fileRead":
             let name = message.body as? String ?? ""
-            Task { replyHandler(await files.read(name) ?? NSNull(), nil) }
+            Task { let text = await files.read(name); replyHandler(text.map { $0 as Any } ?? NSNull(), nil) }
         case "fileWrite":
             let name = body["name"] as? String ?? "", text = body["text"] as? String ?? ""
             Task { await files.write(name, text); replyHandler(NSNull(), nil) }

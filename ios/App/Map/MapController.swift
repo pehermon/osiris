@@ -254,7 +254,7 @@ extension MapController {
             if key == "clouds" { l.rasterSaturation = NSExpression(forConstantValue: -1); l.rasterContrast = NSExpression(forConstantValue: 0.35) }
             // The picture of the ground lies under rain and clouds, all of them under borders and names.
             let above = ["rain-tiles", "clouds-tiles"].compactMap { s.layer(withIdentifier: $0) }
-            if key == "imagery", let first = s.layers.first(where: { l in above.contains { $0 === l || $0.identifier == l.identifier } }) { s.insertLayer(l, below: first) }
+            if key == "imagery", let first = s.layers.first(where: { one in above.contains { $0.identifier == one.identifier } }) { s.insertLayer(l, below: first) }
             else if let b = s.layer(withIdentifier: "boundary_country_outline") { s.insertLayer(l, below: b) } else { s.addLayer(l) }
         case .relief(let url):
             let source = MLNRasterDEMSource(identifier: "layer-\(key)", tileURLTemplates: [url], options: [.tileSize: 256, .maximumZoomLevel: 13, .demEncoding: NSNumber(value: MLNDEMEncoding.terrarium.rawValue), .attributionInfos: [MLNAttributionInfo(title: NSAttributedString(string: "Mapzen terrain tiles"), url: nil)]])

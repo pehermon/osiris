@@ -23,7 +23,7 @@ struct SearchView: View {
                     Button { pick(h) } label: { ThingRow(symbol: Kind.symbol(h.kind), title: h.title, note: h.note) }.buttonStyle(.plain)
                 }
                 if text.count > 5, settings.ai != nil {
-                    NavigationLink(value: Route.assistant) { ThingRow(symbol: "sparkles", title: "Ask the assistant", note: text) }.simultaneousGesture(TapGesture().onEnded { model.ask(text) })
+                    Button { model.ask(text); model.panel = .tools(.assistant) } label: { ThingRow(symbol: "sparkles", title: "Ask the assistant", note: text) }.buttonStyle(.plain)
                 }
             }.osirisRow()
             if text.isEmpty {
@@ -44,7 +44,7 @@ struct SearchView: View {
         .onAppear { if text.isEmpty { typing = true } }
         .task(id: text) {
             let q = text.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard q.count > 1 else { hits = []; asked = ""; return }
+            guard q.count > 1 else { hits = []; asked = ""; searching = false; return }
             try? await Task.sleep(for: .milliseconds(350))
             guard !Task.isCancelled else { return }
             searching = true

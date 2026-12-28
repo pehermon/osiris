@@ -58,7 +58,7 @@ private struct CardView: View {
             Text(card.title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
             if let s = card.subtitle, !s.isEmpty { Text(s).font(.footnote).foregroundStyle(Theme.muted) }
             ForEach(Array(card.items.prefix(12).enumerated()), id: \.offset) { _, i in
-                Button { if let p = i.point { model.map.fly(to: p, zoom: 7, below: model.covered); model.map.select(p) } else if let u = i.url.flatMap(URL.init) { UIApplication.shared.open(u) } } label: {
+                Button { if let p = i.point { model.map.fly(to: p, zoom: 7, below: model.covered); model.map.select(p) } else if let u = i.url.flatMap(URL.init(string:)) { UIApplication.shared.open(u) } } label: {
                     HStack(alignment: .firstTextBaseline) {
                         VStack(alignment: .leading, spacing: 2) { Text(i.label).foregroundStyle(Theme.text); if let d = i.detail, !d.isEmpty { Text(d).font(.footnote).foregroundStyle(Theme.muted) } }
                         Spacer(); if let v = i.value { Text(v).foregroundStyle(Theme.muted) }

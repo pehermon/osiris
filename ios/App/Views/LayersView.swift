@@ -3,20 +3,22 @@ import SwiftUI
 
 struct LayersView: View {
     @Environment(AppModel.self) private var model
+    @State private var listing: String?
     var body: some View {
         List {
             ForEach(Catalogue.groups(model.catalogue.layers, by: \.group), id: \.name) { g in
-                Section(g.name) { ForEach(g.items) { LayerRow(layer: $0) } }.osirisRow()
+                Section(g.name) { ForEach(g.items) { LayerRow(layer: $0) { listing = $0 } } }.osirisRow()
             }
         }
         .listStyle(.plain).osirisList()
+        .navigationDestination(item: $listing) { InViewList(key: $0) }
         .navigationTitle("Layers").navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarLeading) { Button("Clear") { model.active.forEach { model.set($0, on: false) } }.disabled(model.active.isEmpty) } }
     }
 }
 
 private struct LayerRow: View {
-    var layer: LayerInfo
+    var layer: LayerInfo, list: (String) -> Void
     @Environment(AppModel.self) private var model
     private var on: Bool { model.active.contains(layer.key) }
 
@@ -29,8 +31,8 @@ private struct LayerRow: View {
             }
             Spacer(minLength: 0)
             if on, layer.shape == nil, layer.tiles != true, let s = model.status[layer.key], s.shown > 0 {
-                NavigationLink(value: Route.inView(layer.key)) { Text(s.shown.formatted()).font(.footnote.monospacedDigit()).foregroundStyle(Theme.muted) }
-                    .fixedSize().accessibilityLabel("List the \(s.shown) in view")
+                Button { list(layer.key) } label: { HStack(spacing: 4) { Text(s.shown.formatted()).monospacedDigit(); Image(systemName: "chevron.right").font(.caption2) }.font(.footnote).foregroundStyle(Theme.muted).frame(minWidth: 44, minHeight: 44, alignment: .trailing).contentShape(.rect) }
+                    .buttonStyle(.borderless).accessibilityLabel("List the \(s.shown) in view")
             }
             Toggle(layer.title, isOn: Binding { on } set: { model.set(layer.key, on: $0) }).labelsHidden().tint(Theme.navy).accessibilityIdentifier("layer.\(layer.key)")
         }

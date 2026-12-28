@@ -11,18 +11,7 @@ struct DetailView: View {
             else { ProgressView().padding(.top, 60).frame(maxWidth: .infinity) }
         }
         .background(Theme.panel)
-        .toolbar { ToolbarItem(placement: .topBarLeading) { if let d = model.detail { Heading(kind: d.kind, title: d.title, poi: d.poi == true) } } }
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
-private struct Heading: View {
-    var kind: String, title: String, poi: Bool
-    var body: some View {
-        HStack(spacing: 8) {
-            PoiDot(on: poi)
-            Text(title).font(.headline).foregroundStyle(Theme.text).lineLimit(1).frame(maxWidth: 250, alignment: .leading)
-        }.accessibilityAddTraits(.isHeader)
+        .navigationTitle(model.detail?.title ?? "").navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -36,14 +25,17 @@ private struct DetailCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             if detail.title.count > 26 { Text(detail.title).font(.headline).foregroundStyle(Theme.text) }
-            if !detail.note.isEmpty { Text(detail.note).font(.subheadline).foregroundStyle(Theme.muted) }
+            HStack(spacing: 8) {
+                if detail.poi == true { PoiDot() }
+                Text(detail.note).font(.subheadline).foregroundStyle(Theme.muted)
+            }
             if let c = detail.camera { CameraView(camera: c) }
             if let r = model.more?.route { RouteLine(route: r) }
             actions
             if let p = problem ?? (model.isFollowed(detail) ? follower.note : nil) { PlainNote(text: p) }
             if let p = model.more?.passes, !p.isEmpty { PassesView(passes: p) }
             if let t = detail.text, !t.isEmpty { Text(t).font(.subheadline).foregroundStyle(Theme.text).textSelection(.enabled) }
-            if let i = detail.image.flatMap(URL.init), detail.camera == nil {
+            if let i = detail.image.flatMap(URL.init(string:)), detail.camera == nil {
                 AsyncImage(url: i) { $0.resizable().scaledToFit() } placeholder: { Color.clear.frame(height: 1) }.clipShape(.rect(cornerRadius: 12)).accessibilityHidden(true)
             }
             FactGrid(facts: detail.facts + (model.more?.facts ?? []))

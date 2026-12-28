@@ -45,7 +45,7 @@ private struct RowView: View {
     @Environment(AppModel.self) private var model
     var body: some View {
         if let t = row.tool { NavigationLink(value: t.id == "forecast" ? Route.forecast(t.input) : Route.tool(t.id, t.input)) { line("chevron.right") }.buttonStyle(.plain) }
-        else if let u = row.url.flatMap(URL.init) { Link(destination: u) { line("arrow.up.right") }.buttonStyle(.plain) }
+        else if let u = row.url.flatMap(URL.init(string:)) { Link(destination: u) { line("arrow.up.right") }.buttonStyle(.plain) }
         else if let p = row.point { Button { model.go(to: p, zoom: 6) } label: { line("mappin") }.buttonStyle(.plain) }
         else { line(nil).contextMenu { Button("Copy", systemImage: "doc.on.doc") { UIPasteboard.general.string = row.value ?? row.label } } }
     }

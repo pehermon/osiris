@@ -25,7 +25,7 @@ struct FeedView: View {
         do { feed = try await model.engine.call("feed"); error = nil } catch is CancellationError {} catch { self.error = error.localizedDescription }
     }
     private func open(_ s: Story) {
-        if s.point != nil { model.open(s.layer, s.id, at: s.point, zoom: 5) } else if let u = s.url.flatMap(URL.init) { UIApplication.shared.open(u) }
+        if s.point != nil { model.open(s.layer, s.id, at: s.point, zoom: 5) } else if let u = s.url.flatMap(URL.init(string:)) { UIApplication.shared.open(u) }
     }
 }
 

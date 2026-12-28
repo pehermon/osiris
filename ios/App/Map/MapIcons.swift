@@ -27,10 +27,8 @@ import UIKit
             case "quake":
                 for (r, a) in [(13.0, 0.35), (8.5, 0.7)] { color.withAlphaComponent(a).setStroke(); let p = UIBezierPath(arcCenter: mid, radius: r, startAngle: 0, endAngle: .pi * 2, clockwise: true); p.lineWidth = 1.6; p.stroke() }
                 fill(UIBezierPath(arcCenter: mid, radius: 4, startAngle: 0, endAngle: .pi * 2, clockwise: true), color)
-            case "sat", "server", "event", "port", "news", "tv", "outage", "camera" where !poi:
-                if kind == "sat" || kind == "server" || kind == "event" {
-                    fill(UIBezierPath(arcCenter: mid, radius: kind == "sat" ? 4 : 5, startAngle: 0, endAngle: .pi * 2, clockwise: true), color)
-                } else { badge(kind, color, g, side) }
+            case "sat", "server", "event":
+                fill(UIBezierPath(arcCenter: mid, radius: kind == "sat" ? 4 : 5, startAngle: 0, endAngle: .pi * 2, clockwise: true), color)
             case "ship":
                 let p = UIBezierPath()
                 p.move(to: CGPoint(x: 15, y: 4)); p.addQuadCurve(to: CGPoint(x: 20, y: 13), controlPoint: CGPoint(x: 19, y: 8)); p.addLine(to: CGPoint(x: 19.5, y: 25))
@@ -51,11 +49,11 @@ import UIKit
                 symbol("airplane", size: kind == "plane" ? 20 : 15, color, side)
             case "bus", "tram", "train":
                 fill(UIBezierPath(roundedRect: CGRect(x: 10.5, y: 5, width: 9, height: 20), cornerRadius: 3), color)
-            default: badge(kind, color, g, side)
+            default: badge(kind, color, side)
             }
         }
     }
-    private static func badge(_ kind: String, _ color: UIColor, _ g: CGContext, _ side: CGFloat) {
+    private static func badge(_ kind: String, _ color: UIColor, _ side: CGFloat) {
         let disc = UIBezierPath(ovalIn: CGRect(x: 3, y: 3, width: side - 6, height: side - 6))
         (color == burgundy ? burgundy : UIColor(hex: 0x1B2636)).setFill(); disc.fill()
         (color == burgundy ? UIColor(hex: 0xD9899E) : UIColor(hex: 0x4B5B73)).setStroke(); disc.lineWidth = 1; disc.stroke()

@@ -15,7 +15,7 @@ enum Panel: Identifiable, Hashable {
 }
 /// A screen reached from inside a panel.
 enum Route: Hashable {
-    case tool(String, String), forecasts, forecast(String), assistant, settings, credits, inView(String)
+    case tool(String, String), forecasts, forecast(String), assistant, settings, credits
 }
 
 struct LayerStatus: Equatable { var shown = 0, total = 0, at: Date?, note: String?, failed = false }
@@ -197,7 +197,8 @@ struct LayerStatus: Equatable { var shown = 0, total = 0, at: Date?, note: Strin
         detail = d
         map.select(d.point, kind: active.contains(p.layer) ? nil : d.kind)
     }
-    func closed(_ was: Panel?) {
+    /// Clears the picked thing once its card is gone.
+    func closed() {
         guard panel != .thing else { return }
         picking?.cancel()
         pick = nil; detail = nil; more = nil; loadingMore = false
@@ -212,7 +213,8 @@ struct LayerStatus: Equatable { var shown = 0, total = 0, at: Date?, note: Strin
 
     var home: (point: Point, name: String)? {
         if let h = places.first(where: \.home) { return (h.point, h.name) }
-        return map.here.map { ($0, "you") } ?? Locator.shared.last.map { ($0, "you") }
+        guard let p = map.here ?? Locator.shared.last else { return nil }
+        return (point: p, name: "you")
     }
     func isSaved(_ p: Point) -> SavedPlace? { places.first { Geo.km($0.point, p) < 0.05 } }
     func save(_ p: SavedPlace) {
@@ -232,7 +234,7 @@ struct LayerStatus: Equatable { var shown = 0, total = 0, at: Date?, note: Strin
             try await follower.follow(.flight(hex: d.id, callsign: d.title, route: fresh.route ?? more?.route), place: fresh.detail.point, feet: fix?.feet, knots: fix?.knots)
         } else {
             var place = home
-            if place == nil, let p = try await Locator.shared.ask() { place = (p, "you") }
+            if place == nil, let p = try await Locator.shared.ask() { place = (point: p, name: "you") }
             guard let place else { throw EngineFailure("Save a home place, or let Osiris see where you are, so passes can be worked out") }
             var ask = place.point.arguments
             ask["id"] = pick.id

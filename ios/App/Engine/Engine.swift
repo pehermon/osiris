@@ -89,10 +89,11 @@ import WebKit
         try await ready()
         let id = UUID().uuidString
         let json = String(decoding: try JSONSerialization.data(withJSONObject: args), as: UTF8.self)
+        let web = web
         let text = try await withTaskCancellationHandler {
             try await web.callAsyncJavaScript("return await osiris.call(name, args, id)", arguments: ["name": name, "args": json, "id": id], contentWorld: .page) as? String
         } onCancel: {
-            Task { @MainActor [web] in _ = try? await web.callAsyncJavaScript("osiris.cancel(id)", arguments: ["id": id], contentWorld: .page) }
+            Task { @MainActor in _ = try? await web.callAsyncJavaScript("osiris.cancel(id)", arguments: ["id": id], contentWorld: .page) }
         }
         try Task.checkCancellation()
         guard let text else { throw EngineFailure("The engine sent nothing back") }

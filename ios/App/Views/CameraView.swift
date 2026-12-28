@@ -10,7 +10,7 @@ struct CameraView: View {
         Group {
             switch camera.type {
             case .jpg: StillCamera(address: camera.still ?? camera.stream ?? "")
-            case .hls, .mp4: if let u = (camera.stream ?? camera.still).flatMap(URL.init) { VideoCamera(url: u) } else { Missing() }
+            case .hls, .mp4: if let u = (camera.stream ?? camera.still).flatMap(URL.init(string:)) { VideoCamera(url: u) } else { Missing() }
             case .mjpeg: if let s = camera.stream ?? camera.still { WebCamera(html: "<img src=\"\(s.escaped)\">") } else { Missing() }
             case .iframe: if let s = camera.stream ?? camera.page { WebCamera(html: "<iframe src=\"\(s.escaped)\" allow=\"autoplay; encrypted-media; picture-in-picture\" allowfullscreen></iframe>") } else { Missing() }
             }

@@ -21,7 +21,8 @@ struct RootView: View {
         }
         .background(Theme.ink)
         .onGeometryChange(for: EdgeInsets.self) { $0.safeAreaInsets } action: { model.map.room(top: $0.top + 66, bottom: $0.bottom + 76) }
-        .sheet(item: $model.panel, onDismiss: { model.closed(nil) }) { PanelView(panel: $0) }
+        .sheet(item: $model.panel) { PanelView(panel: $0) }
+        .onChange(of: model.panel) { model.closed() }
     }
 }
 
@@ -143,7 +144,6 @@ struct RouteView: View {
         case .assistant: AssistantView()
         case .settings: SettingsView()
         case .credits: CreditsView()
-        case .inView(let key): InViewList(key: key)
         }
     }
 }
