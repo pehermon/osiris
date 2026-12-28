@@ -1,2 +1,2 @@
-/** Ships come straight to the app over its own socket; the bundled route only supplies the ports. */
+/** The ports route opens a worldwide ship feed on import; the app keeps its own, for the area on screen (app/ships.ts). */
 export default class Never { on() { return this; } send() {} close() {} }

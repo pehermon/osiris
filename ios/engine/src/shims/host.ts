@@ -14,6 +14,10 @@ export interface Host {
   write(name: string, text: string): Promise<void>;
   emit(id: string, chunk: string | null): void;
   log(level: string, text: string): void;
+  /** Places by name, near a point if one is given: a JSON list of { name, note, lat, lng, zoom }. */
+  places(query: string, lat?: number, lng?: number): Promise<string>;
+  /** A socket the app holds open; what arrives on it comes back through `osiris.socket`. */
+  socket(id: string, action: 'open' | 'send' | 'close', data?: string): void;
 }
 
 const g = globalThis as any;
@@ -27,6 +31,8 @@ export const host: Host = g.__host ?? {
   write: (name: string, text: string) => post('fileWrite', { name, text }),
   emit: (id: string, chunk: string | null) => { void post('stream', { id, chunk }); },
   log: (level: string, text: string) => { void post('log', { level, text }); },
+  places: (query: string, lat?: number, lng?: number) => post('places', { query, lat: lat ?? null, lng: lng ?? null }),
+  socket: (id: string, action: string, data?: string) => { void post('socket', { id, action, data: data ?? '' }); },
 };
 
 export const toBase64 = (bytes: Uint8Array): string => {

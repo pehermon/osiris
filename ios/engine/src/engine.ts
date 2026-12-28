@@ -3,6 +3,7 @@ import { answerLocally, LOCAL } from './shims/fetch';
 import { host } from './shims/host';
 import { warm, forget } from './shims/files';
 import { ROUTES } from './generated/routes';
+import * as app from './app';
 
 /**
  * The phone's side of Osiris: every route the web app serves, answered here.
@@ -86,7 +87,10 @@ const osiris = {
       return { status: 599, body: JSON.stringify({ error: e instanceof Error ? e.message : String(e) }) };
     } finally { running.delete(id); host.emit(id, null); }
   },
-  cancel(id: string) { running.get(id)?.abort(); },
+  cancel(id: string) { running.get(id)?.abort(); app.drop(id); },
+  /** What the app itself asks for: see app/index.ts. */
+  call: app.call,
+  socket: app.socket,
   forget,
 };
 export type Osiris = typeof osiris;

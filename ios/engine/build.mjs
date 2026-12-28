@@ -3,7 +3,7 @@
  * The routes themselves are not edited: what they expect of Node is supplied by src/shims.
  */
 import { build } from 'esbuild';
-import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync, copyFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, copyFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -45,6 +45,11 @@ const swap = {
     b.onResolve({ filter: /^#wasm-/ }, a => ({ path: a.path, namespace: 'empty' }));
     b.onLoad({ filter: /.*/, namespace: 'empty' }, () => ({ contents: 'module.exports = {}', loader: 'js' }));
     b.onLoad({ filter: /.*/, namespace: 'absent' }, () => ({ contents: 'throw new Error("not on the phone")', loader: 'js' }));
+    // The routes keep their classifiers to themselves; the app's own feeds use the same ones.
+    const SHARE = { 'flights/route.ts': 'classifyFlight, getOpenSkyToken, REGIONS', 'satellites/route.ts': 'classifySatellite' };
+    b.onLoad({ filter: /src\/app\/api\/(flights|satellites)\/route\.ts$/ }, a => ({
+      contents: `${readFileSync(a.path, 'utf8')}\nexport { ${SHARE[relative(api, a.path)]} };\n`, loader: 'ts', resolveDir: dirname(a.path),
+    }));
     b.onResolve({ filter: /stealthFetch$/ }, () => ({ path: shim('stealth-fetch') }));
     b.onResolve({ filter: /^@\// }, a => {
       const base = join(root, 'src', a.path.slice(2));
@@ -64,6 +69,11 @@ const r = await build({
 });
 writeFileSync(join(out, 'engine.html'), '<!doctype html><meta charset="utf-8"><title>Osiris engine</title><script src="engine.js"></script>\n');
 copyFileSync(join(root, 'public/places.json'), join(out, 'places.json'));
+copyFileSync(join(root, 'public/data/submarine-cables.json'), join(out, 'cables.json'));
+// The layers and tools, for the app to show before the engine is up.
+const c = await build({ entryPoints: [join(here, 'src/app/catalogue.ts')], bundle: true, write: false, format: 'esm' });
+const { LAYERS, TOOLS } = await import(`data:text/javascript;base64,${Buffer.from(c.outputFiles[0].text).toString('base64')}`);
+writeFileSync(join(out, 'catalogue.json'), JSON.stringify({ layers: LAYERS, tools: TOOLS }));
 const size = statSync(join(out, 'engine.js')).size;
 console.log(`engine.js ${(size / 1e6).toFixed(2)} MB, ${list.length} routes`);
 if (process.env.META) {
