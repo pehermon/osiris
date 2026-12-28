@@ -40,6 +40,8 @@ export const emergency = (raw: Raw) => EMERGENCY[str(raw.squawk)];
 
 function take(list: Raw[], source: string, now = Date.now()) {
   for (const a of list) {
+    // A transponder nobody set up sends a row of @ signs for a callsign.
+    if (/^[@\s]*$/.test(str(a.flight))) a.flight = str(a.r) || '';
     const raw = classifyFlight(a);
     if (!raw || !raw.icao24) continue;
     const seen = now - (num(a.seen_pos) ?? 0) * 1000, had = planes.get(raw.icao24);
