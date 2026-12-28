@@ -143,8 +143,8 @@ if (process.argv[2] === 'cameras') {
   check('cameras', c.data.cameras?.length > 100, JSON.stringify(c).slice(0, 200));
 
   await page.evaluate(() => globalThis.osiris.configure({ CAMERAS_URL: 'https://cameras.test/cameras.json.gz' }));
-  const cams = await call('layer', { key: 'cctv', view: { west: 4, south: 52, east: 5, north: 53, zoom: 9 } });
-  check('the packed camera list', cams.ok?.total === 200 && cams.ok.shown > 0, JSON.stringify(cams).slice(0, 200));
+  const packed = await call('layer', { key: 'cctv', view: { west: 4, south: 52, east: 5, north: 53, zoom: 9 } });
+  check('the packed camera list', packed.ok?.total === 200 && packed.ok.shown > 0, JSON.stringify(packed).slice(0, 200));
   await page.evaluate(() => globalThis.osiris.configure({}));
 
   const nuc = await ask('/api/infrastructure');

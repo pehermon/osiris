@@ -115,6 +115,7 @@ jobs:
               if n[:2].isdigit(): os.rename(a['exportedFileName'],n+'.png')
           " || true
           for f in *.png; do sips -Z 1100 "$f" >/dev/null; done; ls
+          grep -q "TEST SUCCEEDED" ../screens.txt
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: report-screens, path: "shots/[0-9]*.png", retention-days: 7 }

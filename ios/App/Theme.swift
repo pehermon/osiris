@@ -95,7 +95,8 @@ struct ThingRow: View {
 }
 
 struct PlainNote: View {
-    var symbol = "info.circle", text: String
+    var symbol = "info.circle"
+    var text: String
     var body: some View {
         Label { Text(text).foregroundStyle(Theme.muted) } icon: { Image(systemName: symbol).foregroundStyle(Theme.muted) }
             .font(.footnote).frame(maxWidth: .infinity, alignment: .leading)
