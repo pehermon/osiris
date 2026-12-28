@@ -104,3 +104,16 @@ struct Recorded {
         #expect(Geo.ring(Point(lat: 0, lng: 0), km: 100).allSatisfy { abs(Geo.km($0, Point(lat: 0, lng: 0)) - 100) < 0.1 })
     }
 }
+
+@Suite struct Guessing {
+    @Test(arguments: [
+        ("8.8.8.8", "ip"), ("2001:4860:4860::8888", "ip"), ("cve-2021-44228", "cve"), ("00:1A:2B:3C:4D:5E", "mac"), ("AS15169", "bgp"),
+        ("a@example.com", "leaks"), ("0x742d35Cc6634C0532925a3b844Bc454e4438f44e", "crypto"), ("1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa", "crypto"),
+        ("+1 809 555 0100", "phone"), ("example.com", "whois"), ("https://example.com/a", "whois"), ("@octocat", "username"), ("44d88612fea8a8f36de82e1278abb02f", "threats"),
+    ]) func finds(text: String, tool: String) { #expect(Guess.tools(for: text).first?.id == tool) }
+    @Test(arguments: ["Santo Domingo", "ISS", "AAL1234", "300.1.1.1x", "earthquake"]) func leavesWordsAlone(text: String) { #expect(Guess.tools(for: text).isEmpty) }
+    @Test func coordinates() {
+        #expect(Guess.point("18.48, -69.93") == Point(lat: 18.48, lng: -69.93))
+        #expect(Guess.point("Flight 12") == nil && Guess.point("100.1, 20") == nil)
+    }
+}

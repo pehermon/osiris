@@ -2,6 +2,7 @@
  * Runs the bundled engine in a real browser page with a stand-in for the phone.
  * `node test/run.mjs`        offline: small recorded answers, checks the plumbing.
  * `node test/run.mjs live`   asks the real sources and reports which answer.
+ * `node test/run.mjs cameras out.json`  collects every operator's cameras, for the copy the app downloads.
  */
 import { chromium } from 'playwright-core';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -11,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { fixture } from './fixtures.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const live = process.argv[2] === 'live';
+const live = process.argv[2] === 'live' || process.argv[2] === 'cameras';
 const dist = join(here, live ? '../dist' : '../dist-dev');
 const files = mkdtempSync(join(tmpdir(), 'osiris-'));
 const asked = [];
@@ -54,7 +55,26 @@ const caribbean = { west: -72, south: 17, east: -67, north: 21, zoom: 7 }, world
 let passed = 0;
 const check = (name, ok, detail = '') => { if (ok) passed++; else { process.exitCode = 1; console.log(`FAIL ${name} ${detail}`); } };
 
-if (live) {
+if (process.argv[2] === 'cameras') {
+  // Each operator is asked by itself, a few at a time, so that a slow one holds up nobody else.
+  const src = readFileSync(join(here, '../../../src/app/api/cctv/route.ts'), 'utf8');
+  const block = src.slice(src.indexOf('REGION_FETCHERS'));
+  const regions = [...block.slice(0, block.indexOf('\n};')).matchAll(/^\s+['"]?([\w-]+)['"]?\s*:/gm)].map(m => m[1]);
+  const all = new Map(), quiet = [];
+  let next = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (next < regions.length) {
+      const r = regions[next++];
+      let got = [];
+      for (let i = 0; i < 3 && !got.length; i++) { got = (await ask(`/api/cctv?region=${r}`, { timeoutMs: 80_000 }).catch(() => ({}))).data?.cameras ?? []; if (!got.length) await new Promise(ok => setTimeout(ok, 3000)); }
+      if (!got.length) quiet.push(r);
+      for (const c of got) if (Number.isFinite(c.lat) && Number.isFinite(c.lng)) all.set(String(c.id), c);
+    }
+  }));
+  console.log(`${all.size} cameras from ${regions.length - quiet.length} of ${regions.length} operators; no answer from: ${quiet.join(', ') || 'none'}`);
+  if (all.size < 100) process.exitCode = 1;
+  else writeFileSync(process.argv[3], JSON.stringify({ at: Date.now(), cameras: [...all.values()] }));
+} else if (live) {
   const paths = process.env.ONLY ? process.env.ONLY.split(',') : ['earthquakes', 'flights', 'fires', 'weather', 'news', 'conflicts', 'satellites', 'gdelt', 'gdelt-events', 'frontlines', 'space-weather', 'markets', 'country-risk', 'infrastructure', 'maritime', 'live-news', 'cyber-threats', 'cyber-attacks', 'malware', 'rain', 'wind', 'transit', 'crypto', 'chain/daily', 'scm-suppliers', 'osint/dns?domain=example.com', 'osint/whois?domain=example.com', 'osint/certs?domain=example.com', 'osint/ip?ip=1.1.1.1', 'osint/cve?cve=CVE-2021-44228', 'osint/sanctions?query=rosneft', 'osint/portscan?target=1.1.1.1', 'osint/bgp?query=AS13335', 'osint/threats?query=1.1.1.1', 'osint/crypto?address=1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa', 'air-quality?lat=18.48&lng=-69.93', 'region-dossier?lat=18.48&lng=-69.93', 'geosearch?q=santo%20domingo', 'flight-route?callsign=IBE6500&lat=30&lng=-40&speed=480', 'cctv?region=netherlands,texas,utah'];
   const rows = await Promise.all(paths.map(async p => {
     const t = Date.now();

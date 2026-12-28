@@ -4,8 +4,9 @@
  */
 import { build } from 'esbuild';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, copyFileSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mapStyle } from './map-style.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '../..');
@@ -73,7 +74,18 @@ copyFileSync(join(root, 'public/data/submarine-cables.json'), join(out, 'cables.
 // The layers and tools, for the app to show before the engine is up.
 const c = await build({ entryPoints: [join(here, 'src/app/catalogue.ts')], bundle: true, write: false, format: 'esm' });
 const { LAYERS, TOOLS } = await import(`data:text/javascript;base64,${Buffer.from(c.outputFiles[0].text).toString('base64')}`);
-writeFileSync(join(out, 'catalogue.json'), JSON.stringify({ layers: LAYERS, tools: TOOLS }));
+const m = await build({ entryPoints: [join(root, 'src/lib/oi/providers.ts')], bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent', define: { 'process.env.NODE_ENV': '"production"' }, plugins: [swap] });
+const { PROVIDERS } = await import(`data:text/javascript;base64,${Buffer.from(m.outputFiles[0].text).toString('base64')}`);
+writeFileSync(join(out, 'catalogue.json'), JSON.stringify({ layers: LAYERS, tools: TOOLS, providers: PROVIDERS.map(p => ({ id: p.id, name: p.name, keyUrl: p.keyUrl, keyHint: p.keyHint, defaultModel: p.defaultModel, suggested: p.suggested })) }));
+writeFileSync(join(out, 'style.json'), JSON.stringify(mapStyle(JSON.parse(readFileSync(join(root, 'src/lib/basemap/dark-matter-backup.json'), 'utf8')))));
+// Every license the app has to carry, from the packages that really ended up in the bundle.
+const packages = new Set(Object.keys(r.metafile.inputs).map(k => /^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//.exec(k)?.[1]).filter(Boolean));
+const licenses = [['Osiris', join(root, 'LICENSE')], ['MapLibre Native', join(here, 'licenses/maplibre-native.txt')]];
+for (const p of [...packages].sort()) {
+  const dir = resolve(process.cwd(), p), file = readdirSync(dir).find(f => /^licen[cs]e/i.test(f));
+  licenses.push([JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).name, file && join(dir, file)]);
+}
+writeFileSync(join(out, 'Licenses.txt'), licenses.map(([n, f]) => `${n}\n\n${f ? readFileSync(f, 'utf8').trim() : 'See its package on npm.'}`).join('\n\n\n'));
 const size = statSync(join(out, 'engine.js')).size;
 console.log(`engine.js ${(size / 1e6).toFixed(2)} MB, ${list.length} routes`);
 if (process.env.META) {

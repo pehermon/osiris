@@ -248,8 +248,12 @@ public struct ToolInfo: Codable, Identifiable, Hashable, Sendable {
     public var id: String, title: String, note: String, group: String, symbol: String
     public var ask: String?, keyboard: String?, person: Bool?
 }
+public struct ProviderInfo: Codable, Identifiable, Hashable, Sendable {
+    public var id: String, name: String, keyUrl: String, keyHint: String, defaultModel: String
+    public var suggested: [String]
+}
 public struct Catalogue: Codable, Sendable {
-    public var layers: [LayerInfo], tools: [ToolInfo]
+    public var layers: [LayerInfo], tools: [ToolInfo], providers: [ProviderInfo]
     public init(data: Data) throws { self = try JSONDecoder().decode(Catalogue.self, from: data) }
     public static func groups<T>(_ all: [T], by group: (T) -> String) -> [(name: String, items: [T])] {
         var out: [(name: String, items: [T])] = []

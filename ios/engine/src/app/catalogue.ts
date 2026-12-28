@@ -54,8 +54,8 @@ export const LAYERS: LayerInfo[] = [
   { key: 'cf_outages', title: 'Internet outages', note: 'Cloudflare Radar', group: 'Cyber', symbol: 'wifi.slash', every: 600, needs: 'cloudflare' },
   { key: 'cf_attacks', title: 'Attack origins', note: 'Cloudflare Radar', group: 'Cyber', symbol: 'bolt.horizontal', every: 600, needs: 'cloudflare' },
 
-  { key: 'rain', title: 'Rain radar', note: 'RainViewer, every 10 min', group: 'Map', symbol: 'cloud.rain', every: 300, tiles: true },
-  { key: 'clouds', title: 'Clouds', note: 'Yesterday to now, NASA GIBS', group: 'Map', symbol: 'cloud', every: 3600, tiles: true },
+  { key: 'rain', title: 'Rain radar', note: 'RainViewer, last picture', group: 'Map', symbol: 'cloud.rain', every: 300, tiles: true },
+  { key: 'clouds', title: 'Clouds', note: 'Seen in infrared, NOAA', group: 'Map', symbol: 'cloud', every: 3600, tiles: true },
   { key: 'wind', title: 'Wind', note: 'NOAA forecast at the surface', group: 'Map', symbol: 'wind', every: 1800 },
   { key: 'imagery', title: 'Satellite picture', note: 'Esri World Imagery', group: 'Map', symbol: 'photo', every: 86_400, tiles: true },
   { key: 'day_night', title: 'Day and night', note: 'Where the sun is down', group: 'Map', symbol: 'circle.lefthalf.filled', every: 60, shape: 'area' },

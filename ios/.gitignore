@@ -1,0 +1,10 @@
+engine/dist/
+engine/dist-dev/
+engine/node_modules/
+engine/src/generated/
+*.xcodeproj
+App/Info.plist
+Widgets/Info.plist
+.build/
+OsirisCore/.build/
+OsirisCore/Package.resolved

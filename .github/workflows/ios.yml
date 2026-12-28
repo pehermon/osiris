@@ -1,0 +1,148 @@
+name: iPhone app
+
+# Tests the data engine, builds the app on a Mac, walks through it on a
+# simulated iPhone 16, and publishes the file SideStore installs.
+on:
+  push:
+    branches: [iphone]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_26.1.1.app/Contents/Developer
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    env: { DEVELOPER_DIR: "" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts && npm ci --prefix ios/engine
+      - run: npm test --prefix ios/engine
+      - run: npm run build --prefix ios/engine
+      - uses: actions/upload-artifact@v4
+        with: { name: engine, path: ios/engine/dist, retention-days: 3 }
+
+  core:
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    env: { DEVELOPER_DIR: "" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path ios/OsirisCore
+
+  # Which public sources answer today, and the camera list the app downloads.
+  sources:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env: { DEVELOPER_DIR: "", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts && npm ci --prefix ios/engine
+      - run: npm run live --prefix ios/engine | tee live.txt
+      - run: node ios/engine/test/run.mjs cameras cameras.json | tee cameras.txt
+      - if: always()
+        run: cat live.txt cameras.txt >> "$GITHUB_STEP_SUMMARY" || true
+      - run: |
+          gh release view cameras --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create cameras --repo "$GITHUB_REPOSITORY" --latest=false --title "Camera list" --notes "The public cameras the app shows, collected from their operators."
+          gh release upload cameras cameras.json --clobber --repo "$GITHUB_REPOSITORY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: report-sources, path: "*.txt", retention-days: 7 }
+
+  app:
+    needs: [engine, core]
+    runs-on: macos-15
+    outputs: { version: "${{ steps.v.outputs.version }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: engine, path: ios/engine/dist }
+      - id: v
+        run: echo "version=1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+      - run: brew install xcodegen
+      - run: cd ios && xcodegen generate
+      - name: Build
+        run: |
+          set -o pipefail
+          cd ios && xcodebuild -project Osiris.xcodeproj -scheme Osiris -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" MARKETING_VERSION=${{ steps.v.outputs.version }} CURRENT_PROJECT_VERSION=${{ github.run_number }} OSIRIS_REPOSITORY=${{ github.repository }} build 2>&1 | tee ../build.txt | grep -E "error:|warning: .*\.swift|BUILD" || { grep -E "error" ../build.txt | sort -u | head -80; exit 1; }
+      - name: Pack
+        run: |
+          mkdir -p out/Payload && cp -R ios/build/Build/Products/Release-iphoneos/Osiris.app out/Payload/
+          (cd out && zip -qry Osiris.ipa Payload) && cp ios/App/Assets.xcassets/AppIcon.appiconset/icon.png out/icon.png
+          node ios/source.mjs "$GITHUB_REPOSITORY" "${{ steps.v.outputs.version }}" "$(stat -f %z out/Osiris.ipa)" out/source.json
+          rm -rf out/Payload; ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: app, path: out, retention-days: 14 }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: report-build, path: build.txt, retention-days: 7 }
+
+  screens:
+    needs: [engine]
+    runs-on: macos-15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: engine, path: ios/engine/dist }
+      - run: brew install xcodegen
+      - run: cd ios && xcodegen generate
+      - name: Walk through the app
+        run: |
+          xcrun simctl list devices available | grep -A12 "iOS 26.1" | head -14
+          cd ios && xcodebuild -project Osiris.xcodeproj -scheme Osiris -destination 'platform=iOS Simulator,name=iPhone 16,OS=26.1' -derivedDataPath build -resultBundlePath run.xcresult OSIRIS_REPOSITORY=${{ github.repository }} test > ../screens.txt 2>&1 || true
+          grep -E "error:|Test Case|TEST" ../screens.txt | tail -60
+          xcrun xcresulttool export attachments --path run.xcresult --output-path ../shots || true
+          cd ../shots && python3 -c "
+          import json,os
+          for t in json.load(open('manifest.json')):
+            for a in t['attachments']:
+              n=a['suggestedHumanReadableName'].split('_')[0]
+              if n[:2].isdigit(): os.rename(a['exportedFileName'],n+'.png')
+          " || true
+          for f in *.png; do sips -Z 1100 "$f" >/dev/null; done; ls
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: report-screens, path: "shots/[0-9]*.png", retention-days: 7 }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: report-screens-log, path: screens.txt, retention-days: 7 }
+
+  publish:
+    needs: [app]
+    runs-on: ubuntu-latest
+    env: { DEVELOPER_DIR: "", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: app, path: out }
+      - run: |
+          gh release view iphone --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create iphone --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Osiris for iPhone" --notes "Install with SideStore: add this address as a source and it brings the updates too. https://github.com/$GITHUB_REPOSITORY/releases/download/iphone/source.json"
+          gh release upload iphone out/Osiris.ipa out/icon.png out/source.json --clobber --repo "$GITHUB_REPOSITORY"
+
+  # Reports on a branch of their own, where they can be read without downloading archives.
+  report:
+    needs: [app, screens, sources]
+    if: always()
+    runs-on: ubuntu-latest
+    env: { DEVELOPER_DIR: "" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "report-*", path: reports, merge-multiple: true }
+      - run: |
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan ios-reports && git rm -rfq --cached . && git add -f reports && git commit -qm "Reports of run ${{ github.run_number }}" && git push -f origin ios-reports

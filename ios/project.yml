@@ -1,0 +1,81 @@
+name: Osiris
+options:
+  bundleIdPrefix: com.osiris
+  deploymentTarget: { iOS: "18.0" }
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # owner/name on GitHub; the release build sets it, so the app finds its camera list.
+    OSIRIS_REPOSITORY: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: "NO"
+packages:
+  MapLibre: { url: https://github.com/maplibre/maplibre-gl-native-distribution, exactVersion: 7.1.0 }
+  OsirisCore: { path: OsirisCore }
+targets:
+  Osiris:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+      # Made by `npm run build` in ios/engine.
+      - { path: engine/dist, buildPhase: resources, excludes: ["engine.html"] }
+    dependencies:
+      - { package: MapLibre }
+      - { package: OsirisCore }
+      - { target: OsirisWidgets }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.osiris.phone
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Osiris
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        OsirisRepository: $(OSIRIS_REPOSITORY)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        NSSupportsLiveActivities: true
+        NSLocationWhenInUseUsageDescription: Shows where you are on the map and works out when satellites pass over you. It stays on this phone.
+        # Many public cameras are only published without encryption.
+        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true }
+        BGTaskSchedulerPermittedIdentifiers: [com.osiris.phone.refresh]
+        UIBackgroundModes: [fetch]
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UILaunchScreen: { UIColorName: Launch }
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
+        CFBundleURLTypes: [{ CFBundleURLName: osiris, CFBundleURLSchemes: [osiris] }]
+  OsirisWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [Widgets, Shared]
+    dependencies:
+      - { package: OsirisCore }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.osiris.phone.widgets
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: Osiris
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+  OsirisUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: Osiris }]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.osiris.phone.uitests, GENERATE_INFOPLIST_FILE: "YES" } }
+schemes:
+  Osiris:
+    build: { targets: { Osiris: all, OsirisUITests: [test] } }
+    test: { targets: [OsirisUITests] }

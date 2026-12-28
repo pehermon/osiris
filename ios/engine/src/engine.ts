@@ -1,6 +1,6 @@
 import './shims/globals';
 import { answerLocally, LOCAL } from './shims/fetch';
-import { host } from './shims/host';
+import { host, toBase64 } from './shims/host';
 import { warm, forget } from './shims/files';
 import { ROUTES } from './generated/routes';
 import * as app from './app';
@@ -66,6 +66,17 @@ const osiris = {
     } catch (e) {
       return { status: 599, body: JSON.stringify({ error: e instanceof Error ? e.message : String(e) }) };
     } finally { clearTimeout(timer); }
+  },
+  /** A picture one of the routes makes or fetches, such as a camera's last frame, in base64. */
+  async media(path: string): Promise<{ status: number; type: string; body: string }> {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(new DOMException('Timed out', 'TimeoutError')), 30_000);
+    try {
+      const res = await dispatch(toRequest(path, {}, ctrl.signal));
+      const type = res.headers.get('content-type') ?? '';
+      // Some operators answer with the picture's address rather than the picture.
+      return { status: res.status, type: res.headers.get('location') ? 'location' : type, body: res.headers.get('location') ?? toBase64(new Uint8Array(await res.arrayBuffer())) };
+    } catch { return { status: 599, type: '', body: '' }; } finally { clearTimeout(timer); }
   },
   /** Sends each piece of the answer to the app as it is written, then null. */
   async stream(id: string, path: string, o: Ask = {}): Promise<{ status: number; body: string }> {
