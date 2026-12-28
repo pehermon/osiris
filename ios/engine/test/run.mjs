@@ -75,7 +75,7 @@ if (process.argv[2] === 'cameras') {
   if (all.size < 100) process.exitCode = 1;
   else writeFileSync(process.argv[3], JSON.stringify({ at: Date.now(), cameras: [...all.values()] }));
 } else if (live) {
-  const paths = process.env.ONLY ? process.env.ONLY.split(',') : ['earthquakes', 'flights', 'fires', 'weather', 'news', 'conflicts', 'satellites', 'gdelt', 'gdelt-events', 'frontlines', 'space-weather', 'markets', 'country-risk', 'infrastructure', 'maritime', 'live-news', 'cyber-threats', 'cyber-attacks', 'malware', 'rain', 'wind', 'transit', 'crypto', 'chain/daily', 'scm-suppliers', 'osint/dns?domain=example.com', 'osint/whois?domain=example.com', 'osint/certs?domain=example.com', 'osint/ip?ip=1.1.1.1', 'osint/cve?cve=CVE-2021-44228', 'osint/sanctions?query=rosneft', 'osint/portscan?target=1.1.1.1', 'osint/bgp?query=AS13335', 'osint/threats?query=1.1.1.1', 'osint/crypto?address=1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa', 'air-quality?lat=18.48&lng=-69.93', 'region-dossier?lat=18.48&lng=-69.93', 'geosearch?q=santo%20domingo', 'flight-route?callsign=IBE6500&lat=30&lng=-40&speed=480', 'cctv?region=netherlands,texas,utah'];
+  const paths = process.env.ONLY ? process.env.ONLY.split(',') : ['earthquakes', 'flights', 'fires', 'weather', 'news', 'conflicts', 'satellites', 'gdelt', 'gdelt-events', 'frontlines', 'space-weather', 'markets', 'country-risk', 'infrastructure', 'maritime', 'live-news', 'cyber-threats', 'cyber-attacks', 'malware', 'rain', 'wind', 'transit?bbox=-71.3,42.2,-70.9,42.5', 'crypto', 'chain/daily', 'scm-suppliers', 'osint/dns?domain=example.com', 'osint/whois?domain=example.com', 'osint/certs?domain=example.com', 'osint/ip?ip=1.1.1.1', 'osint/cve?cve=CVE-2021-44228', 'osint/sanctions?query=rosneft', 'osint/portscan?target=1.1.1.1', 'osint/bgp?query=AS13335', 'osint/threats?query=1.1.1.1', 'osint/crypto?address=1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa', 'air-quality?lat=18.48&lng=-69.93', 'region-dossier?lat=18.48&lng=-69.93', 'flight-route?callsign=IBE6500&lat=30&lng=-40&speed=480', 'cctv?region=netherlands,texas,utah'];
   const rows = await Promise.all(paths.map(async p => {
     const t = Date.now();
     const r = await ask(`/api/${p}`, { timeoutMs: 80_000 });
@@ -84,10 +84,43 @@ if (process.argv[2] === 'cameras') {
     return { p, status: r.status, s: ((Date.now() - t) / 1000).toFixed(1), what: d.error ? `error: ${d.error}` : biggest ? `${biggest[0]} ${biggest[1].length}` : Object.keys(d).slice(0, 6).join(',') };
   }));
   for (const r of rows) console.log(`${String(r.status).padEnd(4)}${r.s.padStart(6)}s  ${r.p.padEnd(58)} ${r.what}`);
+  // The same feeds as the app draws them: everything each layer, tool and lookup makes of today's data.
+  const { layers, tools } = JSON.parse(readFileSync(join(dist, 'catalogue.json'), 'utf8'));
+  const europe = { west: -10, south: 36, east: 20, north: 56, zoom: 5 }, boston = { west: -71.3, south: 42.2, east: -70.9, north: 42.5, zoom: 10 };
+  const inputs = { ip: '1.1.1.1', portscan: '1.1.1.1', vuln: '1.1.1.1', sweep: '1.1.1.1', bgp: 'AS13335', mac: '00:1A:2B:3C:4D:5E', dns: 'example.com', whois: 'example.com', certs: 'example.com', headers: 'example.com', threats: '1.1.1.1', cve: 'CVE-2021-44228', hudsonrock: 'example.com', leaks: 'test@example.com', sanctions: 'rosneft', username: 'octocat', github: 'octocat', phone: '+18095550100', crypto: '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa' };
+  const jobs = [
+    ...layers.filter(l => !l.tiles && l.key !== 'cctv').map(l => [`layer ${l.key}`, 'layer', { key: l.key, view: l.key === 'transit' ? boston : l.group === 'Air' || l.key === 'wind' ? europe : world }]),
+    ...tools.map(t => [`tool ${t.id}`, 'tool', { id: t.id, input: inputs[t.id] ?? '' }]), ['tool chart', 'tool', { id: 'chart', input: 'BTC-USD|1M' }],
+    ['feed', 'feed', {}], ['dossier', 'dossier', { lat: 18.48, lng: -69.93 }], ['passes', 'passes', { id: '25544', lat: 18.48, lng: -69.93 }],
+  ];
+  const answers = {};
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let j; (j = jobs.shift());) {
+      const t = Date.now();
+      let r = await call(j[1], j[2]);
+      // Aircraft come a circle at a time.
+      if (/flights|jets|private|military$/.test(j[0]) && j[1] === 'layer') { await new Promise(ok => setTimeout(ok, 6000)); r = await call(j[1], j[2]); }
+      answers[j[0]] = r;
+      const v = r.ok;
+      console.log(`APP ${j[0].padEnd(22)} ${((Date.now() - t) / 1000).toFixed(1).padStart(5)}s  ${r.error ? `error: ${r.error}` : v.geojson ? `${v.shown} of ${v.total}${v.note ? `, ${v.note}` : ''}` : v.sections ? `${v.title}: ${v.sections.reduce((n, s) => n + s.rows.length, 0)} rows${v.summary ? `, ${v.summary.slice(0, 70)}` : ''}` : v.stories ? `${v.stories.length} stories` : v.passes ? `${v.passes.length} passes` : JSON.stringify(v).slice(0, 80)}`);
+    }
+  }));
+  // One of each kind of thing, opened.
+  for (const [k, r] of Object.entries(answers)) if (r.ok?.geojson && k !== 'layer wind') {
+    const f = JSON.parse(r.ok.geojson).features.find(x => x.properties?.id && x.geometry.type === 'Point');
+    if (!f) continue;
+    const d = await call('detail', { layer: f.properties.layer, id: f.properties.id });
+    console.log(`CARD ${k.slice(6).padEnd(16)} ${d.error ? `error: ${d.error}` : `${d.ok.title} | ${d.ok.note} | ${d.ok.facts.map(x => `${x.label}: ${x.value}`).join('; ').slice(0, 220)}`}`);
+  }
   if (process.env.REPORT) writeFileSync(process.env.REPORT, JSON.stringify(rows, null, 1));
 } else {
   const q = await ask('/api/earthquakes');
   check('earthquakes', q.data.earthquakes?.length === 2 && q.data.earthquakes[0].magnitude === 6.1, JSON.stringify(q).slice(0, 300));
+
+  const dos = await ask('/api/region-dossier?lat=18.48&lng=-69.93');
+  check('a place is named from the list on the phone', dos.status === 200 && dos.data.location?.country === 'Dominican Republic', JSON.stringify(dos).slice(0, 300));
+  const wind = await ask('/api/wind', { timeoutMs: 5000 });
+  check('routes that read nextUrl', !/searchParams/.test(JSON.stringify(wind)), JSON.stringify(wind).slice(0, 200));
 
   const f = await ask('/api/flights');
   check('flights classed', f.data.military_flights?.length === 1 && f.data.commercial_flights?.length === 1, JSON.stringify(f).slice(0, 400));

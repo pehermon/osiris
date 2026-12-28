@@ -28,7 +28,7 @@ function match(path: string): { load: () => Promise<any>; params: Record<string,
 
 /* What a route reads from disk synchronously, fetched before it runs. */
 const NEEDS: [RegExp, string][] = [
-  [/^\/api\/(news|geosearch|oi)/, 'places.json'],
+  [/^\/api\/(news|geosearch|oi|region-dossier|geo)/, 'places.json'],
   [/^\/api\/satellites/, 'satellites-tle-cache.json'],
 ];
 
@@ -36,6 +36,8 @@ async function dispatch(req: Request): Promise<Response> {
   const path = new URL(req.url).pathname.replace(/\/$/, '');
   const found = match(path);
   if (!found) return Response.json({ error: `No such route: ${path}` }, { status: 404 });
+  // Next's own request carries its address already parsed; some routes read that.
+  if (!('nextUrl' in req)) Object.defineProperty(req, 'nextUrl', { value: new URL(req.url) });
   await Promise.all(NEEDS.filter(([rx]) => rx.test(path)).map(([, f]) => warm(f)));
   const mod = await found.load();
   const fn = mod[req.method];

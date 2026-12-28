@@ -190,7 +190,10 @@ public struct AssistTurn: Codable, Hashable, Sendable {
 
 // MARK: What the engine says without being asked
 
-public struct Mark: Codable, Hashable, Sendable { public var lat: Double, lng: Double, label: String }
+public struct Mark: Codable, Hashable, Sendable {
+    public var lat: Double, lng: Double, label: String
+    public init(lat: Double, lng: Double, label: String) { self.lat = lat; self.lng = lng; self.label = label }
+}
 public struct Area: Codable, Hashable, Sendable { public var lat: Double, lng: Double, radiusKm: Double, label: String }
 public enum EngineEvent: Decodable, Sendable {
     case layer(String)
