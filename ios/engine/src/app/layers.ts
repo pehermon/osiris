@@ -270,9 +270,11 @@ export interface LayerAnswer {
 const AIR: Record<string, air.Class> = { flights: 'commercial', jets: 'jet', private: 'private', military: 'military' };
 const SKY: Record<string, sky.Class> = { sat_science: 'science', sat_military: 'military', sat_navigation: 'navigation', sat_earth: 'earth', sat_comms: 'comms' };
 
+/** Altitude reports come in steps of 25 feet; metres and back would show 36,001. */
+const feet = (m: number) => int(Math.round(m * 3.28084 / 25) * 25);
 const planeItem = (p: air.Plane): Item => {
   const r = p.raw, em = air.emergency(r), alt = num(r.alt) ?? 0;
-  return { id: p.hex, title: str(r.callsign) || p.hex, note: line(em, r.model, alt ? `${int(alt * 3.28084)} ft` : r.grounded ? 'On the ground' : ''), kind: r.aircraft_category === 'heli' ? 'heli' : r.category === 'military' ? 'military' : r.category === 'commercial' ? 'plane' : 'light', ...air.position(p), heading: num(r.heading) ?? 0, size: r.category === 'commercial' ? 0.6 : 0.45, poi: !!em, rank: em ? 1e6 : alt, time: p.seen };
+  return { id: p.hex, title: str(r.callsign) || p.hex, note: line(em, r.model, alt ? `${feet(alt)} ft` : r.grounded ? 'On the ground' : ''), kind: r.aircraft_category === 'heli' ? 'heli' : r.category === 'military' ? 'military' : r.category === 'commercial' ? 'plane' : 'light', ...air.position(p), heading: num(r.heading) ?? 0, size: r.category === 'commercial' ? 0.6 : 0.45, poi: !!em, rank: em ? 1e6 : alt, time: p.seen };
 };
 const satItem = (s: sky.Sat, w: sky.Fix): Item => ({ id: s.id, title: s.name, note: line(s.mission, `${int(w.alt)} km up`), kind: s.mission === 'Space station' ? 'station' : 'sat', lat: w.lat, lng: w.lng, size: sky.isStation(s) ? 1 : 0.35, rank: sky.isStation(s) ? 1e6 : -w.alt });
 const shipItem = (s: sea.Ship): Item => ({ id: s.id, title: s.name || `MMSI ${s.id}`, note: line(s.kind, s.knots >= 0.5 ? `${s.knots.toFixed(1)} kn` : 'Stopped', s.to && `to ${s.to}`), kind: 'ship', ...sea.position(s), heading: s.course, size: 0.4, rank: s.knots, time: s.seen });
@@ -400,7 +402,7 @@ async function shape(key: string): Promise<LayerAnswer> {
       save('frontlines.json', front);
     } catch (e) { if (!had) throw e; note = said(e); }
   }
-  const f = front!;
+  const f = front as unknown as { at: number; json: string; count: number };
   return { key, geojson: f.json, shown: f.count, total: f.count, at: f.at, note };
 }
 
@@ -419,7 +421,7 @@ export async function detail(key: string, id: string): Promise<Detail> {
     const r = p.raw, alt = num(r.alt) ?? 0, climb = num(r.climb) ?? 0;
     return {
       ...planeItem(p), layer: key, links: [{ label: 'Track on adsb.fi', url: `https://globe.adsb.fi/?icao=${id}` }],
-      facts: facts(['Alert', air.emergency(r)], ['Aircraft', line(r.desc || r.model)], ['Registration', r.registration], ['Altitude', r.grounded ? 'On the ground' : alt ? `${int(alt * 3.28084)} ft (${int(alt)} m)` : ''], ['Speed', num(r.speed_knots) ? `${Math.round(num(r.speed_knots)!)} kn (${Math.round(num(r.speed_knots)! * 1.852)} km/h)` : ''], ['Climbing', Math.abs(climb) > 200 ? `${climb > 0 ? 'Up' : 'Down'} ${int(Math.abs(climb))} ft/min` : ''], ['Squawk', r.squawk], ['Address', id.toUpperCase()], ['Last heard', ago(p.seen)], ['Source', p.source]),
+      facts: facts(['Alert', air.emergency(r)], ['Aircraft', line(r.desc || r.model)], ['Registration', r.registration], ['Altitude', r.grounded ? 'On the ground' : alt ? `${feet(alt)} ft (${int(alt)} m)` : ''], ['Speed', num(r.speed_knots) ? `${Math.round(num(r.speed_knots)!)} kn (${Math.round(num(r.speed_knots)! * 1.852)} km/h)` : ''], ['Climbing', Math.abs(climb) > 200 ? `${climb > 0 ? 'Up' : 'Down'} ${int(Math.abs(climb))} ft/min` : ''], ['Squawk', r.squawk], ['Address', id.toUpperCase()], ['Last heard', ago(p.seen)], ['Source', p.source]),
       follow: r.grounded ? undefined : 'flight',
     };
   }

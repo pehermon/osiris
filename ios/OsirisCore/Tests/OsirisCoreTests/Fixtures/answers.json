@@ -1,0 +1,863 @@
+{
+ "layer": {
+  "ok": {
+   "key": "earthquakes",
+   "geojson": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"id\":\"a\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-67.9,18.4]},\"properties\":{\"id\":\"a\",\"layer\":\"earthquakes\",\"title\":\"M 6.1\",\"kind\":\"quake\",\"heading\":0,\"size\":0.68,\"poi\":1,\"rank\":6.1}},{\"type\":\"Feature\",\"id\":\"b\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-68,18]},\"properties\":{\"id\":\"b\",\"layer\":\"earthquakes\",\"title\":\"M 2.7\",\"kind\":\"quake\",\"heading\":0,\"size\":0.12,\"poi\":0,\"rank\":2.7}}]}",
+   "shown": 2,
+   "total": 2,
+   "at": 1798432480748
+  }
+ },
+ "detail": {
+  "ok": {
+   "id": "a",
+   "title": "M 6.1",
+   "note": "Mona Passage · 1 h ago",
+   "kind": "quake",
+   "lat": 18.4,
+   "lng": -67.9,
+   "size": 0.6833333333333332,
+   "poi": true,
+   "time": 1798428868655,
+   "rank": 6.1,
+   "layer": "earthquakes",
+   "facts": [
+    {
+     "label": "Place",
+     "value": "Mona Passage"
+    },
+    {
+     "label": "When",
+     "value": "2026-12-28 03:34 UTC"
+    },
+    {
+     "label": "Depth",
+     "value": "10 km"
+    },
+    {
+     "label": "Source",
+     "value": "USGS"
+    }
+   ],
+   "links": [
+    {
+     "label": "USGS page",
+     "url": "https://earthquake.usgs.gov/x"
+    }
+   ]
+  }
+ },
+ "flight": {
+  "ok": {
+   "detail": {
+    "id": "34610a",
+    "title": "IBE6500",
+    "note": "A333 · 36,000 ft",
+    "kind": "plane",
+    "lat": 29.99999997515294,
+    "lng": -40.00256426860159,
+    "heading": 270,
+    "size": 0.6,
+    "poi": false,
+    "rank": 10973,
+    "time": 1798432480858,
+    "layer": "flights",
+    "links": [
+     {
+      "label": "Track on adsb.fi",
+      "url": "https://globe.adsb.fi/?icao=34610a"
+     }
+    ],
+    "facts": [
+     {
+      "label": "Aircraft",
+      "value": "A333"
+     },
+     {
+      "label": "Registration",
+      "value": "EC-ABC"
+     },
+     {
+      "label": "Altitude",
+      "value": "36,000 ft (10,973 m)"
+     },
+     {
+      "label": "Speed",
+      "value": "480 kn (889 km/h)"
+     },
+     {
+      "label": "Address",
+      "value": "34610A"
+     },
+     {
+      "label": "Last heard",
+      "value": "just now"
+     },
+     {
+      "label": "Source",
+      "value": "adsb.fi"
+     }
+    ],
+    "follow": "flight"
+   },
+   "route": {
+    "from": {
+     "code": "SDQ",
+     "city": "Santo Domingo",
+     "name": "Las Américas",
+     "lat": 18.4297,
+     "lng": -69.6689
+    },
+    "to": {
+     "code": "MAD",
+     "city": "Madrid",
+     "name": "Adolfo Suárez Madrid–Barajas",
+     "lat": 40.4936,
+     "lng": -3.5668
+    },
+    "km": 6689.598712767222,
+    "left": 3479.4658628614798,
+    "done": 0.47986926985308476,
+    "lands": 1798447941062.5112
+   }
+  }
+ },
+ "more": {
+  "ok": {
+   "facts": [],
+   "route": {
+    "from": {
+     "code": "SDQ",
+     "city": "Santo Domingo",
+     "name": "Las Américas",
+     "lat": 18.4297,
+     "lng": -69.6689
+    },
+    "to": {
+     "code": "MAD",
+     "city": "Madrid",
+     "name": "Adolfo Suárez Madrid–Barajas",
+     "lat": 40.4936,
+     "lng": -3.5668
+    },
+    "km": 6689.598712767222,
+    "left": 3479.467580749743,
+    "done": 0.4798690130531873,
+    "lands": 1798447941071.6768
+   },
+   "line": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[-40.00259,30],[-39.51045,30.2405],[-39.0159,30.47915],[-38.51892,30.71592],[-38.01951,30.95079],[-37.51765,31.18373],[-37.01333,31.41472],[-36.50652,31.64372],[-35.99723,31.87071],[-35.48543,32.09566],[-34.97111,32.31854],[-34.45427,32.53933],[-33.9349,32.75799],[-33.41298,32.97449],[-32.8885,33.18882],[-32.36147,33.40094],[-31.83187,33.61081],[-31.2997,33.81842],[-30.76496,34.02374],[-30.22763,34.22673],[-29.68773,34.42736],[-29.14524,34.62561],[-28.60017,34.82144],[-28.05252,35.01484],[-27.50229,35.20576],[-26.94948,35.39418],[-26.3941,35.58007],[-25.83616,35.7634],[-25.27565,35.94415],[-24.7126,36.12227],[-24.147,36.29775],[-23.57887,36.47055],[-23.00822,36.64065],[-22.43507,36.80802],[-21.85943,36.97262],[-21.28131,37.13443],[-20.70074,37.29342],[-20.11773,37.44957],[-19.5323,37.60284],[-18.94448,37.7532],[-18.35429,37.90064],[-17.76175,38.04511],[-17.16689,38.1866],[-16.56974,38.32508],[-15.97034,38.46052],[-15.3687,38.59289],[-14.76487,38.72217],[-14.15887,38.84834],[-13.55075,38.97136],[-12.94054,39.09122],[-12.32827,39.20788],[-11.714,39.32133],[-11.09776,39.43154],[-10.4796,39.53849],[-9.85956,39.64215],[-9.23769,39.74251],[-8.61403,39.83954],[-7.98864,39.93322],[-7.36157,40.02353],[-6.73287,40.11046],[-6.10258,40.19397],[-5.47078,40.27406],[-4.83751,40.35071],[-4.20283,40.42389],[-3.5668,40.4936]]},\"properties\":{\"kind\":\"ahead\"}},{\"type\":\"Feature\",\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[-69.6689,18.4297],[-69.24568,18.65044],[-68.82136,18.87023],[-68.39592,19.08906],[-67.96937,19.3069],[-67.54167,19.52376],[-67.11283,19.7396],[-66.68284,19.95443],[-66.25167,20.16821],[-65.81932,20.38094],[-65.38579,20.5926],[-64.95104,20.80318],[-64.51509,21.01267],[-64.07791,21.22103],[-63.63951,21.42827],[-63.19985,21.63437],[-62.75895,21.83931],[-62.31678,22.04307],[-61.87334,22.24564],[-61.42862,22.447],[-60.98261,22.64715],[-60.53531,22.84605],[-60.08669,23.04371],[-59.63677,23.24009],[-59.18552,23.43519],[-58.73294,23.62899],[-58.27902,23.82147],[-57.82376,24.01262],[-57.36715,24.20242],[-56.90919,24.39085],[-56.44986,24.57791],[-55.98916,24.76357],[-55.52709,24.94781],[-55.06364,25.13063],[-54.5988,25.312],[-54.13258,25.49191],[-53.66496,25.67033],[-53.19595,25.84727],[-52.72554,26.02269],[-52.25372,26.19659],[-51.7805,26.36894],[-51.30588,26.53974],[-50.82984,26.70896],[-50.3524,26.87658],[-49.87354,27.0426],[-49.39328,27.20699],[-48.9116,27.36973],[-48.42851,27.53082],[-47.94401,27.69024],[-47.4581,27.84797],[-46.97078,28.00398],[-46.48205,28.15828],[-45.99193,28.31083],[-45.5004,28.46163],[-45.00748,28.61066],[-44.51316,28.7579],[-44.01746,28.90334],[-43.52037,29.04696],[-43.02191,29.18874],[-42.52208,29.32867],[-42.02088,29.46673],[-41.51832,29.60291],[-41.01442,29.73719],[-40.50917,29.86956],[-40.00259,30]]},\"properties\":{\"kind\":\"past\"}}]}"
+  }
+ },
+ "orbit": {
+  "ok": {
+   "facts": [],
+   "line": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[-117.92154,-30.17266],[-116.37405,-31.5591],[-114.77689,-32.92251],[-113.12661,-34.26104],[-111.41985,-35.57259],[-109.65315,-36.85496],[-107.82305,-38.10579],[-105.92615,-39.32255],[-103.95912,-40.50258],[-101.91881,-41.64302],[-99.80232,-42.74086],[-97.6071,-43.79295],[-95.33105,-44.79596],[-92.97268,-45.74644],[-90.53118,-46.64084],[-88.00675,-47.47551],[-85.40031,-48.24683],[-82.71419,-48.95114],[-79.95191,-49.58486],[-77.11837,-50.14457],[-74.21985,-50.62706],[-71.26404,-51.02941],[-68.25998,-51.3491],[-65.21789,-51.58403],[-62.14897,-51.7326],[-59.06516,-51.79381],[-55.97881,-51.76721],[-52.90243,-51.65298],[-49.84797,-51.45191],[-46.82707,-51.16534],[-43.85037,-50.79518],[-40.92742,-50.34376],[-38.06646,-49.81387],[-35.27436,-49.20858],[-32.55657,-48.53125],[-29.91715,-47.78538],[-27.35887,-46.9746],[-24.88328,-46.10256],[-22.49085,-45.17291],[-20.18115,-44.18925],[-17.953,-43.15508],[-15.8044,-42.07373],[-13.73304,-40.94845],[-11.73614,-39.78231],[-9.81065,-38.57823],[-7.9533,-37.33896],[-6.16072,-36.06708],[-4.42945,-34.76501],[-2.75603,-33.43502],[-1.13702,-32.07923],[0.43095,-30.69963],[1.95119,-29.29806],[3.42691,-27.87627],[4.86119,-26.43591],[6.25712,-24.97841],[7.61755,-23.50524],[8.94527,-22.01773],[10.24295,-20.51715],[11.51317,-19.00466],[12.75842,-17.48141],[13.98108,-15.94845],[15.18345,-14.40679],[16.36776,-12.85741],[17.53616,-11.30124],[18.69074,-9.73917],[19.8335,-8.17211],[20.96652,-6.60081],[22.09169,-5.02613],[23.21093,-3.44889],[24.32615,-1.86986],[25.43922,-0.28983],[26.552,1.29041],[27.66637,2.8701],[28.78419,4.44844],[29.90737,6.02465],[31.03781,7.59793],[32.17744,9.16747],[33.32826,10.73242],[34.49225,12.29188],[35.67155,13.84505],[36.86828,15.39097],[38.08463,16.92869],[39.3229,18.45718],[40.58545,19.9754],[41.87474,21.48224],[43.19332,22.97653],[44.54386,24.45702],[45.92912,25.9224],[47.35197,27.37127],[48.8154,28.80212],[50.32252,30.21337],[51.87646,31.60325],[53.48064,32.97004],[55.13838,34.31172],[56.85313,35.62622],[58.62838,36.91128],[60.46761,38.16451],[62.37426,39.38336],[64.35167,40.56512],[66.403,41.70689],[68.53116,42.80562],[70.73869,43.8581],[73.02766,44.86097],[75.39946,45.81071],[77.85498,46.70379],[80.39395,47.53651],[83.01519,48.30516],[85.71629,49.00607],[88.49359,49.63565],[91.34202,50.19047],[94.25509,50.66731],[97.2249,51.06328],[100.2422,51.37587],[103.29655,51.603],[106.37656,51.74316],[109.47011,51.79538],[112.56462,51.75931],[115.64777,51.6352],[118.70727,51.42392],[121.73158,51.12691],[124.71007,50.74616],[127.63329,50.28411],[130.4931,49.74361],[133.28276,49.12781],[135.99696,48.44014],[138.6318,47.68416],[141.18467,46.86355],[143.65419,45.98199],[146.03993,45.04321],[148.34264,44.05076],[150.56359,43.00817],[152.70474,41.91884],[154.76858,40.786],[156.75795,39.61273],[158.67598,38.40195],[160.52598,37.15639],[162.31137,35.87865],[164.03564,34.57114],[165.70228,33.23612],[167.31472,31.87572],[168.87639,30.4919],[170.39052,29.08656],[171.86045,27.66133],[173.28923,26.21788],[174.67988,24.7577],[176.03527,23.28221],[177.3582,21.79275],[178.65134,20.29055],[179.91726,18.77681]]},\"properties\":{\"kind\":\"orbit\"}},{\"type\":\"Feature\",\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[-178.84157,17.25263],[-177.62277,15.71908],[-176.42404,14.17717],[-175.24317,12.62784],[-174.07802,11.07204],[-172.92652,9.51069],[-171.78659,7.94455],[-170.65627,6.37451],[-169.53363,4.80138],[-168.41676,3.22596],[-167.30376,1.64904],[-166.19276,0.07138],[-165.08191,-1.50624],[-163.96934,-3.08304],[-162.85318,-4.65826],[-161.73156,-6.23111],[-160.60256,-7.80079],[-159.46429,-9.36646],[-158.3147,-10.92737],[-157.15181,-12.48263],[-155.97355,-14.03137],[-154.77778,-15.57265],[-153.56231,-17.10554],[-152.32487,-18.62904],[-151.06308,-20.14209],[-149.77451,-21.64361],[-148.4566,-23.13243],[-147.10671,-24.60731],[-145.72208,-26.06695],[-144.29986,-27.50996],[-142.83711,-28.9348],[-141.33067,-30.33998]]},\"properties\":{\"kind\":\"orbit\"}}]}",
+   "passes": [
+    {
+     "start": 1798454325771,
+     "peak": 1798454400771,
+     "end": 1798454475128,
+     "height": 12,
+     "from": "south-east",
+     "to": "east",
+     "visible": true
+    },
+    {
+     "start": 1798460017156,
+     "peak": 1798460187156,
+     "end": 1798460361249,
+     "height": 26,
+     "from": "west",
+     "to": "north",
+     "visible": false
+    },
+    {
+     "start": 1798489742547,
+     "peak": 1798489862547,
+     "end": 1798489978108,
+     "height": 15,
+     "from": "north",
+     "to": "east",
+     "visible": false
+    },
+    {
+     "start": 1798495494714,
+     "peak": 1798495659714,
+     "end": 1798495823553,
+     "height": 23,
+     "from": "west",
+     "to": "south",
+     "visible": false
+    },
+    {
+     "start": 1798543482554,
+     "peak": 1798543677554,
+     "end": 1798543876424,
+     "height": 61,
+     "from": "south-west",
+     "to": "north-east",
+     "visible": false
+    },
+    {
+     "start": 1798578957283,
+     "peak": 1798579152283,
+     "end": 1798579351000,
+     "height": 55,
+     "from": "north-west",
+     "to": "south-east",
+     "visible": false
+    },
+    {
+     "start": 1798626977177,
+     "peak": 1798627172177,
+     "end": 1798627365304,
+     "height": 52,
+     "from": "south-west",
+     "to": "north-east",
+     "visible": true
+    },
+    {
+     "start": 1798662446598,
+     "peak": 1798662646598,
+     "end": 1798662843219,
+     "height": 59,
+     "from": "north-west",
+     "to": "south-east",
+     "visible": false
+    }
+   ]
+  }
+ },
+ "passes": {
+  "ok": {
+   "id": "25544",
+   "name": "International Space Station",
+   "passes": [
+    {
+     "start": 1798454325772,
+     "peak": 1798454400772,
+     "end": 1798454475127,
+     "height": 12,
+     "from": "south-east",
+     "to": "east",
+     "visible": true
+    },
+    {
+     "start": 1798460017157,
+     "peak": 1798460187157,
+     "end": 1798460361249,
+     "height": 26,
+     "from": "west",
+     "to": "north",
+     "visible": false
+    },
+    {
+     "start": 1798489742546,
+     "peak": 1798489862546,
+     "end": 1798489978109,
+     "height": 15,
+     "from": "north",
+     "to": "east",
+     "visible": false
+    },
+    {
+     "start": 1798495494713,
+     "peak": 1798495659713,
+     "end": 1798495823552,
+     "height": 23,
+     "from": "west",
+     "to": "south",
+     "visible": false
+    },
+    {
+     "start": 1798543482553,
+     "peak": 1798543677553,
+     "end": 1798543876426,
+     "height": 61,
+     "from": "south-west",
+     "to": "north-east",
+     "visible": false
+    },
+    {
+     "start": 1798578957284,
+     "peak": 1798579152284,
+     "end": 1798579350999,
+     "height": 55,
+     "from": "north-west",
+     "to": "south-east",
+     "visible": false
+    },
+    {
+     "start": 1798626977176,
+     "peak": 1798627172176,
+     "end": 1798627365303,
+     "height": 52,
+     "from": "south-west",
+     "to": "north-east",
+     "visible": true
+    },
+    {
+     "start": 1798662446597,
+     "peak": 1798662646597,
+     "end": 1798662843220,
+     "height": 59,
+     "from": "north-west",
+     "to": "south-east",
+     "visible": false
+    },
+    {
+     "start": 1798710504466,
+     "peak": 1798710664466,
+     "end": 1798710823018,
+     "height": 22,
+     "from": "south",
+     "to": "east",
+     "visible": true
+    },
+    {
+     "start": 1798716342397,
+     "peak": 1798716462397,
+     "end": 1798716580431,
+     "height": 15,
+     "from": "west",
+     "to": "north",
+     "visible": false
+    }
+   ]
+  }
+ },
+ "feed": {
+  "ok": {
+   "stories": [
+    {
+     "id": "faa6ce95ee4a7c70a8c4ba053cb270f6",
+     "layer": "news",
+     "title": "Missile strike hits power plant in Kharkiv",
+     "source": "BBC World",
+     "time": 1798431868000,
+     "lat": 49.487,
+     "lng": 31.272,
+     "poi": false,
+     "url": "https://bbc.example/1",
+     "kind": "news"
+    },
+    {
+     "id": "a",
+     "layer": "earthquakes",
+     "title": "Magnitude 6.1 earthquake, Mona Passage",
+     "source": "USGS",
+     "time": 1798428868655,
+     "lat": 18.4,
+     "lng": -67.9,
+     "poi": true,
+     "kind": "quake"
+    }
+   ],
+   "at": 1798432482126
+  }
+ },
+ "search": {
+  "ok": [
+   {
+    "title": "IBE6500",
+    "note": "A333 · 36,000 ft",
+    "lat": 29.999999958652005,
+    "lng": -40.00330790649571,
+    "id": "34610a",
+    "kind": "plane",
+    "layer": "flights"
+   },
+   {
+    "title": "Tokyo",
+    "note": "Japan",
+    "lat": 35.68,
+    "lng": 139.76,
+    "zoom": 10,
+    "kind": "place"
+   }
+  ]
+ },
+ "report": {
+  "ok": {
+   "title": "+1 809-555-1234",
+   "sections": [
+    {
+     "rows": [
+      {
+       "label": "Valid",
+       "value": "Yes",
+       "tone": "good"
+      },
+      {
+       "label": "Country",
+       "value": "Dominican Republic"
+      },
+      {
+       "label": "Country code",
+       "value": "+1"
+      },
+      {
+       "label": "Within the country",
+       "value": "(809) 555-1234"
+      },
+      {
+       "label": "Line",
+       "value": "Mobile or landline"
+      }
+     ]
+    }
+   ],
+   "at": 1798432482154,
+   "summary": "Worked out from the number itself on this phone. Nobody was asked about its owner."
+  }
+ },
+ "chart": {
+  "ok": {
+   "title": "+1",
+   "sections": [
+    {
+     "rows": [
+      {
+       "label": "Valid",
+       "value": "No",
+       "tone": "warn"
+      },
+      {
+       "label": "Country",
+       "value": "Invalid format"
+      },
+      {
+       "label": "Within the country",
+       "value": "+1"
+      }
+     ]
+    }
+   ],
+   "at": 1798432500288,
+   "summary": "Worked out from the number itself on this phone. Nobody was asked about its owner."
+  }
+ },
+ "forecast": {
+  "ok": {
+   "id": "a3b5cbbe-2373-49c4-a5bb-6ae1f40a39ba",
+   "question": "Will oil trade above 100 dollars by March?",
+   "status": "done",
+   "at": 1798432498004,
+   "step": "Done",
+   "progress": 1,
+   "answer": "38% YES",
+   "percent": 38,
+   "report": {
+    "title": "No deal by the horizon, but talks keep it alive",
+    "summary": "In most worlds the actors kept talking without anyone moving first: positions hardened, deadlines slipped, and the question was still open at the horizon. One world found a late path to agreement. The base rate and the actors' red lines point the same way.",
+    "at": 1798432498072,
+    "sections": [
+     {
+      "rows": [
+       {
+        "label": "Answer",
+        "value": "38% YES"
+       },
+       {
+        "label": "Confidence",
+        "value": "Medium"
+       },
+       {
+        "label": "Starting point",
+        "value": "30%",
+        "note": "how often this kind of thing happens"
+       },
+       {
+        "label": "By",
+        "value": "2026-12-31"
+       },
+       {
+        "label": "Settled by",
+        "note": "Resolves YES if credible reporting confirms it by the horizon."
+       }
+      ],
+      "chart": {
+       "points": [
+        32.5,
+        36,
+        38
+       ],
+       "from": "Now",
+       "to": "2026-12-31"
+      }
+     },
+     {
+      "title": "How it could go",
+      "rows": [
+       {
+        "label": "Stalemate",
+        "value": "56%",
+        "note": "Talks continue; nobody moves first before the horizon.",
+        "lat": 50.85,
+        "lng": 4.35
+       },
+       {
+        "label": "Late deal",
+        "value": "35%",
+        "note": "A deal lands late in the window.",
+        "lat": 46.2,
+        "lng": 6.14
+       },
+       {
+        "label": "Shock",
+        "value": "9%",
+        "note": "A crisis overtakes the agenda.",
+        "lat": 26.57,
+        "lng": 56.25
+       }
+      ]
+     },
+     {
+      "title": "What drives it",
+      "rows": [
+       {
+        "label": "Great-power rivalry limits room for a deal",
+        "note": "Makes it less likely · China"
+       },
+       {
+        "label": "Allied coordination is unusually tight",
+        "note": "Makes it more likely · European Union"
+       },
+       {
+        "label": "Energy prices raise the cost of escalation",
+        "note": "Makes it less likely · OPEC+"
+       }
+      ]
+     },
+     {
+      "title": "The path it takes",
+      "rows": [
+       {
+        "label": "United States and China meet, without a breakthrough",
+        "value": "2027-01-15",
+        "note": "As the simulation played it out."
+       },
+       {
+        "label": "United States and China meet, without a breakthrough",
+        "value": "2027-03-17",
+        "note": "As the simulation played it out."
+       },
+       {
+        "label": "United States and China meet, without a breakthrough",
+        "value": "2027-05-16",
+        "note": "As the simulation played it out."
+       }
+      ]
+     },
+     {
+      "title": "What to watch for",
+      "rows": [
+       {
+        "label": "Envoys meet in person",
+        "note": "Would point to yes",
+        "lat": 46.2,
+        "lng": 6.14
+       },
+       {
+        "label": "New export controls announced",
+        "note": "Would point to no",
+        "lat": 38.9,
+        "lng": -77.04
+       },
+       {
+        "label": "Tanker traffic falls in the Strait of Hormuz",
+        "note": "Would point to no",
+        "lat": 26.57,
+        "lng": 56.25
+       }
+      ]
+     },
+     {
+      "title": "What each actor does",
+      "rows": [
+       {
+        "label": "United States",
+        "note": "United States keeps its position and waits for the others."
+       },
+       {
+        "label": "China",
+        "note": "China keeps its position and waits for the others."
+       },
+       {
+        "label": "European Union",
+        "note": "European Union keeps its position and waits for the others."
+       }
+      ]
+     },
+     {
+      "title": "The simulated worlds",
+      "rows": [
+       {
+        "label": "World A",
+        "value": "still open, 31% YES",
+        "note": "Talks dragged on; neither side moved first."
+       },
+       {
+        "label": "World B",
+        "value": "still open, 45% YES",
+        "note": "Talks dragged on; neither side moved first."
+       }
+      ]
+     },
+     {
+      "title": "Where it could be wrong",
+      "rows": [
+       {
+        "label": "Demo model: scripted answers, not analysis."
+       }
+      ],
+      "text": "One world found a late path to agreement if the main actors align."
+     }
+    ],
+    "source": "demo scripted, 34 model calls"
+   }
+  }
+ },
+ "forecasts": {
+  "ok": [
+   {
+    "id": "a3b5cbbe-2373-49c4-a5bb-6ae1f40a39ba",
+    "question": "Will oil trade above 100 dollars by March?",
+    "status": "done",
+    "at": 1798432498004,
+    "step": "Done",
+    "progress": 1,
+    "answer": "38% YES",
+    "percent": 38,
+    "report": {
+     "title": "No deal by the horizon, but talks keep it alive",
+     "summary": "In most worlds the actors kept talking without anyone moving first: positions hardened, deadlines slipped, and the question was still open at the horizon. One world found a late path to agreement. The base rate and the actors' red lines point the same way.",
+     "at": 1798432498072,
+     "sections": [
+      {
+       "rows": [
+        {
+         "label": "Answer",
+         "value": "38% YES"
+        },
+        {
+         "label": "Confidence",
+         "value": "Medium"
+        },
+        {
+         "label": "Starting point",
+         "value": "30%",
+         "note": "how often this kind of thing happens"
+        },
+        {
+         "label": "By",
+         "value": "2026-12-31"
+        },
+        {
+         "label": "Settled by",
+         "note": "Resolves YES if credible reporting confirms it by the horizon."
+        }
+       ],
+       "chart": {
+        "points": [
+         32.5,
+         36,
+         38
+        ],
+        "from": "Now",
+        "to": "2026-12-31"
+       }
+      },
+      {
+       "title": "How it could go",
+       "rows": [
+        {
+         "label": "Stalemate",
+         "value": "56%",
+         "note": "Talks continue; nobody moves first before the horizon.",
+         "lat": 50.85,
+         "lng": 4.35
+        },
+        {
+         "label": "Late deal",
+         "value": "35%",
+         "note": "A deal lands late in the window.",
+         "lat": 46.2,
+         "lng": 6.14
+        },
+        {
+         "label": "Shock",
+         "value": "9%",
+         "note": "A crisis overtakes the agenda.",
+         "lat": 26.57,
+         "lng": 56.25
+        }
+       ]
+      },
+      {
+       "title": "What drives it",
+       "rows": [
+        {
+         "label": "Great-power rivalry limits room for a deal",
+         "note": "Makes it less likely · China"
+        },
+        {
+         "label": "Allied coordination is unusually tight",
+         "note": "Makes it more likely · European Union"
+        },
+        {
+         "label": "Energy prices raise the cost of escalation",
+         "note": "Makes it less likely · OPEC+"
+        }
+       ]
+      },
+      {
+       "title": "The path it takes",
+       "rows": [
+        {
+         "label": "United States and China meet, without a breakthrough",
+         "value": "2027-01-15",
+         "note": "As the simulation played it out."
+        },
+        {
+         "label": "United States and China meet, without a breakthrough",
+         "value": "2027-03-17",
+         "note": "As the simulation played it out."
+        },
+        {
+         "label": "United States and China meet, without a breakthrough",
+         "value": "2027-05-16",
+         "note": "As the simulation played it out."
+        }
+       ]
+      },
+      {
+       "title": "What to watch for",
+       "rows": [
+        {
+         "label": "Envoys meet in person",
+         "note": "Would point to yes",
+         "lat": 46.2,
+         "lng": 6.14
+        },
+        {
+         "label": "New export controls announced",
+         "note": "Would point to no",
+         "lat": 38.9,
+         "lng": -77.04
+        },
+        {
+         "label": "Tanker traffic falls in the Strait of Hormuz",
+         "note": "Would point to no",
+         "lat": 26.57,
+         "lng": 56.25
+        }
+       ]
+      },
+      {
+       "title": "What each actor does",
+       "rows": [
+        {
+         "label": "United States",
+         "note": "United States keeps its position and waits for the others."
+        },
+        {
+         "label": "China",
+         "note": "China keeps its position and waits for the others."
+        },
+        {
+         "label": "European Union",
+         "note": "European Union keeps its position and waits for the others."
+        }
+       ]
+      },
+      {
+       "title": "The simulated worlds",
+       "rows": [
+        {
+         "label": "World A",
+         "value": "still open, 31% YES",
+         "note": "Talks dragged on; neither side moved first."
+        },
+        {
+         "label": "World B",
+         "value": "still open, 45% YES",
+         "note": "Talks dragged on; neither side moved first."
+        }
+       ]
+      },
+      {
+       "title": "Where it could be wrong",
+       "rows": [
+        {
+         "label": "Demo model: scripted answers, not analysis."
+        }
+       ],
+       "text": "One world found a late path to agreement if the main actors align."
+      }
+     ],
+     "source": "demo scripted, 34 model calls"
+    }
+   }
+  ]
+ },
+ "assist": {
+  "ok": {
+   "says": [
+    "Taking you to Tokyo."
+   ],
+   "acts": [
+    {
+     "tool": "go_to",
+     "note": "Flew to Tokyo (35.68, 139.76), zoom 9.5",
+     "ok": true
+    }
+   ],
+   "cards": [
+    {
+     "kind": "place",
+     "title": "Tokyo",
+     "items": [
+      {
+       "label": "Tokyo",
+       "detail": "35.680, 139.760",
+       "lat": 35.68,
+       "lng": 139.76
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "error": {
+  "error": "No such call: nothing"
+ },
+ "list": {
+  "ok": [
+   {
+    "id": "a",
+    "title": "M 6.1",
+    "note": "Mona Passage · 1 h ago",
+    "kind": "quake",
+    "lat": 18.4,
+    "lng": -67.9,
+    "size": 0.6833333333333332,
+    "poi": true,
+    "time": 1798428868655,
+    "rank": 6.1
+   },
+   {
+    "id": "b",
+    "title": "M 2.7",
+    "note": "Mona Passage · 1 h ago",
+    "kind": "quake",
+    "lat": 18,
+    "lng": -68,
+    "size": 0.1166666666666667,
+    "poi": false,
+    "time": 1798428868655,
+    "rank": 2.7
+   }
+  ]
+ }
+}

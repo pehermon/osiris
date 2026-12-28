@@ -1,0 +1,33 @@
+[
+ {
+  "type": "layer",
+  "key": "earthquakes"
+ },
+ {
+  "type": "forecast",
+  "forecast": {
+   "id": "a3b5cbbe-2373-49c4-a5bb-6ae1f40a39ba",
+   "question": "Will oil trade above 100 dollars by March?",
+   "status": "running",
+   "at": 1798432486061,
+   "step": "Reading the news and the live feeds",
+   "progress": 0.05
+  }
+ },
+ {
+  "type": "assist",
+  "turn": {
+   "says": [
+    "Taking you to Tokyo."
+   ],
+   "acts": [],
+   "cards": []
+  }
+ },
+ {
+  "type": "fly",
+  "lat": 35.68,
+  "lng": 139.76,
+  "zoom": 9.5
+ }
+]
