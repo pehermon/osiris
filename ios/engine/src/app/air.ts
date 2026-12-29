@@ -12,7 +12,7 @@ export type Class = 'commercial' | 'private' | 'jet' | 'military';
 export interface Plane { hex: string; raw: Raw; seen: number; source: string }
 
 const planes = new Map<string, Plane>();
-const FI = 'https://opendata.adsb.fi/api/v2';
+const FI = 'https://opendata.adsb.fi/api';
 const AREA_KM = 463;
 /** Past this an aircraft's last position says too little to draw. */
 const FORGET_MS = 12 * 60_000;
@@ -32,7 +32,9 @@ function paced<T>(job: () => Promise<T>): Promise<T> {
 const ask = (path: string) => paced(async () => {
   const res = await fetch(`${FI}/${path}`, { signal: AbortSignal.timeout(12_000) });
   if (!res.ok) throw new Error(`adsb.fi answered ${res.status}`);
-  return ((await res.json()).ac ?? []) as Raw[];
+  const d = await res.json();
+  if (d.ac === undefined) throw new Error('adsb.fi answered in a shape Osiris does not know');
+  return (d.ac ?? []) as Raw[];
 });
 
 const EMERGENCY: Record<string, string> = { 7500: 'Hijacking reported', 7600: 'Radio failure', 7700: 'Emergency' };
@@ -87,7 +89,7 @@ let mil: Promise<void> | null = null;
 function military(): Promise<void> {
   if (!mil && Date.now() - milAt > 45_000) {
     milAt = Date.now();
-    mil = ask('mil').then(a => { take(a, 'adsb.fi'); state.at = Date.now(); }).catch(e => { state.note = said(e); }).finally(() => { mil = null; });
+    mil = ask('v2/mil').then(a => { take(a, 'adsb.fi'); state.at = Date.now(); }).catch(e => { state.note = said(e); }).finally(() => { mil = null; });
   }
   return mil ?? Promise.resolve();
 }
@@ -106,7 +108,7 @@ function area(v: View): Promise<void> {
       const cs = circles(v);
       if (key !== areaKey || now - areaAt > Math.max(6000, cs.length * 2500)) {
         areaKey = key; areaAt = now;
-        for (const p of cs) jobs.push(ask(`lat/${p.lat.toFixed(3)}/lon/${p.lng.toFixed(3)}/dist/${Math.min(250, Math.ceil(Math.min(r, AREA_KM) / 1.852) + 5)}`).then(a => take(a, 'adsb.fi')));
+        for (const p of cs) jobs.push(ask(`v3/lat/${p.lat.toFixed(3)}/lon/${p.lng.toFixed(3)}/dist/${Math.min(250, Math.ceil(Math.min(r, AREA_KM) / 1.852) + 5)}`).then(a => take(a, 'adsb.fi')));
       }
     } else {
       jobs.push(wide(now).catch(async e => {
@@ -116,7 +118,7 @@ function area(v: View): Promise<void> {
         areaAt = now;
         const some = Array.from({ length: Math.min(6, near.length) }, (_, i) => near[(turn + i) % near.length]);
         turn += some.length;
-        await Promise.all(some.map(p => ask(`lat/${p.lat}/lon/${p.lon}/dist/250`).then(a => take(a, 'adsb.fi'))));
+        await Promise.all(some.map(p => ask(`v3/lat/${p.lat}/lon/${p.lon}/dist/250`).then(a => take(a, 'adsb.fi'))));
         throw new Error(`${said(e)}. Zoom in for every aircraft`);
       }));
     }
@@ -141,7 +143,7 @@ export const empty = () => planes.size === 0;
 
 /** Looks one aircraft up by its address, callsign or registration, wherever it is. */
 export async function find(by: 'hex' | 'callsign' | 'registration', value: string): Promise<Plane | null> {
-  const list = await ask(`${by}/${encodeURIComponent(value)}`);
+  const list = await ask(`v2/${by}/${encodeURIComponent(value)}`);
   take(list, 'adsb.fi');
   const hex = str(list.find(a => num(a.lat) !== undefined)?.hex).toLowerCase();
   return hex ? planes.get(hex) ?? null : null;

@@ -26,7 +26,7 @@ export async function fixture(r) {
   const u = r.url;
   if (u.includes('cameras.test')) return reply(r, gzipSync(JSON.stringify({ cameras: Array.from({ length: 200 }, (_, i) => ({ id: `t${i}`, name: `A${i}`, lat: 52.5 + i / 1000, lng: 4.5 + i / 1000, feed_url: 'https://cameras.test/a.jpg' })) })), 'application/octet-stream');
   if (u.includes('celestrak.org')) return reply(r, orbits, 'text/csv');
-  if (u.includes('/api/v2/lat/')) return reply(r, { ac: [plane('34610a', 'IBE6500 ', 'A333', 18.6, -69.5, {}), plane('e80444', 'N425RS', 'C172', 18.5, -69.8, { gs: 100, alt_baro: 3000, squawk: '7700' })] });
+  if (u.includes('/api/v3/lat/')) return reply(r, { ac: [plane('34610a', 'IBE6500 ', 'A333', 18.6, -69.5, {}), plane('e80444', 'N425RS', 'C172', 18.5, -69.8, { gs: 100, alt_baro: 3000, squawk: '7700' })] });
   if (u.includes('/api/v2/hex/34610a') || u.includes('/api/v2/callsign/IBE6500')) return reply(r, { ac: [plane('34610a', 'IBE6500 ', 'A333', 30, -40, {})] });
   if (u.includes('api.adsbdb.com/v0/callsign')) return reply(r, { response: { flightroute: { origin: { icao_code: 'MDSD', iata_code: 'SDQ', latitude: 18.43, longitude: -69.67, name: 'Las Américas', municipality: 'Santo Domingo' }, destination: { icao_code: 'LEMD', iata_code: 'MAD', latitude: 40.47, longitude: -3.56, name: 'Barajas', municipality: 'Madrid' } } } });
   if (u.includes('earthquake.usgs.gov')) return reply(r, { features: [quake('a', 6.1, -67.9, 18.4), quake('b', 2.7, -68, 18)] });

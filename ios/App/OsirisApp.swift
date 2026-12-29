@@ -64,7 +64,7 @@ final class Delegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterD
             if n.count == 3 { model.map.view.setCenter(.init(latitude: n[0], longitude: n[1]), zoomLevel: n[2], animated: false) }
         }
         if let l = d.string(forKey: "osiris.layers") {
-            let want = Set(l.split(separator: ",").map(String.init))
+            let want = l == "all" ? Set(model.catalogue.layers.map(\.key)) : Set(l.split(separator: ",").map(String.init))
             for i in model.catalogue.layers { model.set(i.key, on: want.contains(i.key)) }
         }
     }

@@ -82,7 +82,7 @@ struct CreditsView: View {
     private static let sources: [(String, String)] = [
         ("Osiris", "The web app this one is built from, by simplifaisoul. MIT License."),
         ("Maps", "OpenFreeMap, OpenMapTiles, OpenStreetMap contributors, CARTO. Drawn with MapLibre Native."),
-        ("Aircraft", "adsb.fi, OpenSky Network, adsbdb"),
+        ("Aircraft", "[adsb.fi](https://adsb.fi), [OpenSky Network](https://opensky-network.org), [adsbdb](https://www.adsbdb.com)"),
         ("Ships", "aisstream.io"),
         ("Satellites", "CelesTrak"),
         ("Hazards", "USGS, SSN México, NASA FIRMS and EONET, GDACS, NOAA, national weather services"),
@@ -94,7 +94,7 @@ struct CreditsView: View {
     ]
     var body: some View {
         List {
-            Section { ForEach(Self.sources, id: \.0) { s in VStack(alignment: .leading, spacing: 3) { Text(s.0).foregroundStyle(Theme.text); Text(s.1).font(.footnote).foregroundStyle(Theme.muted) } } }.osirisRow()
+            Section { ForEach(Self.sources, id: \.0) { s in VStack(alignment: .leading, spacing: 3) { Text(s.0).foregroundStyle(Theme.text); Text(LocalizedStringKey(s.1)).font(.footnote).foregroundStyle(Theme.muted) } } }.osirisRow()
             Section("Licenses") { Text(licenses).font(.caption2.monospaced()).foregroundStyle(Theme.muted).textSelection(.enabled) }.osirisRow()
             Section("For troubleshooting") {
                 ShareLink("Share the engine’s log", item: model.engine.log.joined(separator: "\n").isEmpty ? "Nothing logged" : model.engine.log.joined(separator: "\n"))

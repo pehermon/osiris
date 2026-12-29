@@ -72,6 +72,11 @@ if (process.argv[2] === 'cameras') {
       for (const c of got) if (Number.isFinite(c.lat) && Number.isFinite(c.lng)) all.set(String(c.id), c);
     }
   }));
+  // Close up, aircraft come from another address than the wide view's.
+  const london = { key: 'flights', view: { west: -1.2, south: 51, east: 0.8, north: 52, zoom: 8 } };
+  await call('layer', london); await new Promise(ok => setTimeout(ok, 7000));
+  const near = await call('layer', london);
+  console.log(`APP flights close up       ${near.error ? `error: ${near.error}` : `${near.ok.shown} of ${near.ok.total}${near.ok.note ? `, ${near.ok.note}` : ''}`}`);
   console.log(`${all.size} cameras from ${regions.length - quiet.length} of ${regions.length} operators; no answer from: ${quiet.join(', ') || 'none'}`);
   if (all.size < 100) process.exitCode = 1;
   else writeFileSync(process.argv[3], gzipSync(JSON.stringify({ at: Date.now(), cameras: [...all.values()] })));

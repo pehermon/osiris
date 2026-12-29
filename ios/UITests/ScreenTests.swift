@@ -29,11 +29,12 @@ final class ScreenTests: XCTestCase {
         wait(60); shot("04-flights")
         // The middle of the screen is over New York: tap outward until an aircraft answers.
         let map = app.windows.firstMatch
-        for (x, y) in [(0.5, 0.45), (0.4, 0.4), (0.6, 0.5), (0.45, 0.55), (0.6, 0.35), (0.35, 0.5), (0.7, 0.45), (0.3, 0.35), (0.5, 0.6)] {
+        for (x, y) in [(0.5, 0.45), (0.4, 0.4), (0.6, 0.5), (0.45, 0.55), (0.6, 0.35), (0.35, 0.5), (0.7, 0.45), (0.3, 0.35), (0.5, 0.6), (0.2, 0.45), (0.8, 0.4), (0.25, 0.6), (0.75, 0.55), (0.5, 0.3), (0.15, 0.3), (0.85, 0.65), (0.4, 0.68), (0.65, 0.65)] {
             map.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap(); wait(2)
             if app.buttons["follow"].exists { break }
         }
         wait(10); shot("05-flight")
+        XCTAssertTrue(app.buttons["follow"].exists, "No aircraft was found by tapping")
         if app.buttons["follow"].exists, app.buttons["follow"].isEnabled {
             app.buttons["follow"].tap(); wait(6); shot("06-following")
             XCUIDevice.shared.press(.home); wait(4); shot("07-island")
@@ -74,6 +75,15 @@ final class ScreenTests: XCTestCase {
         let second = launch(at: "45.9,7.6,8", layers: "relief,clouds")
         XCTAssertTrue(second.buttons["search"].waitForExistence(timeout: 20)); wait(15); shot("20-relief")
         second.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)).press(forDuration: 1.2); wait(10); shot("21-what-is-here")
+    }
+
+    /// Every layer at once, those a person may never combine included: none of them may stop the app.
+    @MainActor func test6Everything() {
+        let app = launch(at: "35,15,4", layers: "all")
+        XCTAssertTrue(app.buttons["search"].waitForExistence(timeout: 20))
+        wait(60); shot("22-everything")
+        XCTAssertEqual(app.state, .runningForeground)
+        app.buttons["bar.layers"].tap(); wait(3); shot("23-layers-on")
     }
 
     @MainActor private func open(_ app: XCUIApplication, _ id: String) {

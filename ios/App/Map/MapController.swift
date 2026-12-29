@@ -260,7 +260,8 @@ extension MapController {
             let source = MLNRasterDEMSource(identifier: "layer-\(key)", tileURLTemplates: [url], options: [.tileSize: 256, .maximumZoomLevel: 13, .demEncoding: NSNumber(value: MLNDEMEncoding.terrarium.rawValue), .attributionInfos: [MLNAttributionInfo(title: NSAttributedString(string: "Mapzen terrain tiles"), url: nil)]])
             s.addSource(source)
             let l = MLNHillshadeStyleLayer(identifier: "\(key)-tiles", source: source)
-            l.hillshadeShadowColor = NSExpression(forConstantValue: UIColor(hex: 0x000000)); l.hillshadeHighlightColor = NSExpression(forConstantValue: UIColor(hex: 0x3A4A62)); l.hillshadeAccentColor = NSExpression(forConstantValue: UIColor(hex: 0x05070B))
+            // MapLibre takes these two as lists, one color for each light, and stops the app on anything else.
+            l.hillshadeShadowColor = NSExpression(forConstantValue: [UIColor(hex: 0x000000)]); l.hillshadeHighlightColor = NSExpression(forConstantValue: [UIColor(hex: 0x3A4A62)]); l.hillshadeAccentColor = NSExpression(forConstantValue: UIColor(hex: 0x05070B))
             l.hillshadeExaggeration = NSExpression(forConstantValue: 0.6)
             if let b = s.layer(withIdentifier: "waterway") { s.insertLayer(l, below: b) } else { s.addLayer(l) }
         }
