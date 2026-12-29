@@ -1,0 +1,59 @@
+name: Xcode 27
+
+# Checks that the project in Osiris-Xcode.zip opens and runs in the Xcode people have now.
+on:
+  push:
+    branches: [xcode27]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xcode27
+  cancel-in-progress: true
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts && npm ci --prefix ios/engine
+      - run: npm test --prefix ios/engine
+      - run: npm run build --prefix ios/engine
+      - uses: actions/upload-artifact@v4
+        with: { name: engine, path: ios/engine/dist, retention-days: 3 }
+
+  mac-1:
+    needs: [engine]
+    uses: ./.github/workflows/mac.yml
+    with: { runner: xcode-27, xcode: Xcode_27.3, phone: iPhone 17, ios: iOS-27 }
+  mac-2:
+    needs: [mac-1]
+    if: "!cancelled() && needs.mac-1.result != 'skipped' && needs.mac-1.outputs.started != 'yes'"
+    uses: ./.github/workflows/mac.yml
+    with: { runner: xcode-27, xcode: Xcode_27.3, phone: iPhone 17, ios: iOS-27 }
+  mac-3:
+    needs: [mac-2]
+    if: "!cancelled() && needs.mac-2.result != 'skipped' && needs.mac-2.outputs.started != 'yes'"
+    uses: ./.github/workflows/mac.yml
+    with: { runner: xcode-27, xcode: Xcode_27.3, phone: iPhone 17, ios: iOS-27 }
+  mac-4:
+    needs: [mac-3]
+    if: "!cancelled() && needs.mac-3.result != 'skipped' && needs.mac-3.outputs.started != 'yes'"
+    uses: ./.github/workflows/mac.yml
+    with: { runner: xcode-27, xcode: Xcode_27.3, phone: iPhone 17, ios: iOS-27 }
+
+  report:
+    needs: [mac-1, mac-2, mac-3, mac-4]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "report-*", path: reports, merge-multiple: true }
+      - run: |
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan ios-reports-27 && git rm -rfq --cached . && git add -f reports && git commit -qm "Reports of run ${{ github.run_number }}" && git push -f origin ios-reports-27

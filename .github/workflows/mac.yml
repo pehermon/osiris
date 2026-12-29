@@ -1,16 +1,19 @@
 name: Build and walk through on a Mac
 
-# Called by ios.yml, which asks again when GitHub has no Mac free.
+# Called by ios.yml and xcode27.yml, which ask again when GitHub has no Mac free.
 on:
   workflow_call:
     inputs:
       runner: { type: string, required: true }
+      xcode: { type: string, default: Xcode_26.1.1 }
+      phone: { type: string, default: iPhone 16 }
+      ios: { type: string, default: iOS-26-1 }
     outputs:
       started: { value: "${{ jobs.mac.outputs.started }}" }
       built: { value: "${{ jobs.mac.outputs.built }}" }
 
 env:
-  DEVELOPER_DIR: /Applications/Xcode_26.1.1.app/Contents/Developer
+  DEVELOPER_DIR: /Applications/${{ inputs.xcode }}.app/Contents/Developer
 
 jobs:
   mac:
@@ -38,11 +41,11 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          cd ios && xcodebuild -project Osiris.xcodeproj -scheme Osiris -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" MARKETING_VERSION=1.0.${{ github.run_number }} CURRENT_PROJECT_VERSION=${{ github.run_number }} OSIRIS_REPOSITORY=${{ github.repository }} build 2>&1 | tee ../build.txt | grep -E "error:|warning: .*\.swift|BUILD" || { grep -E "error" ../build.txt | sort -u | head -80; exit 1; }
+          cd pack/Osiris && xcodebuild -version && xcodebuild -project Osiris.xcodeproj -scheme Osiris -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" MARKETING_VERSION=1.0.${{ github.run_number }} CURRENT_PROJECT_VERSION=${{ github.run_number }} OSIRIS_REPOSITORY=${{ github.repository }} build 2>&1 | tee ../../build.txt | grep -E "error:|warning: .*\.swift|BUILD" || { grep -E "error" ../../build.txt | sort -u | head -80; exit 1; }
       - name: Pack
         run: |
-          mkdir -p out/Payload && cp -R ios/build/Build/Products/Release-iphoneos/Osiris.app out/Payload/
+          mkdir -p out/Payload && cp -R pack/Osiris/build/Build/Products/Release-iphoneos/Osiris.app out/Payload/
           (cd out && zip -qry Osiris.ipa Payload) && cp ios/App/Assets.xcassets/AppIcon.appiconset/icon.png out/icon.png
           node ios/source.mjs "$GITHUB_REPOSITORY" "1.0.${{ github.run_number }}" "$(stat -f %z out/Osiris.ipa)" "$(plutil -extract CFBundleIdentifier raw out/Payload/Osiris.app/Info.plist)" out/source.json
           rm -rf out/Payload; ls -la out
@@ -56,18 +59,18 @@ jobs:
       - name: Walk through the app
         continue-on-error: true
         run: |
-          PHONE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(p['udid'] for r in d if r.endswith('iOS-26-1') for p in d[r] if p['name']=='iPhone 16'))")
+          PHONE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([p['udid'] for r in sorted(d) if '${{ inputs.ios }}' in r for p in d[r] if p['name']=='${{ inputs.phone }}'][-1])")
           TO=(-project Osiris.xcodeproj -scheme Osiris -destination "id=$PHONE" -derivedDataPath build OSIRIS_REPOSITORY=${{ github.repository }})
-          cd ios && xcodebuild "${TO[@]}" build-for-testing > ../screens.txt 2>&1 || { grep "error:" ../screens.txt; exit 1; }
+          cd pack/Osiris && xcodebuild "${TO[@]}" build-for-testing > ../../screens.txt 2>&1 || { grep "error:" ../../screens.txt; exit 1; }
           # A phone that has finished starting, and another go when the test runner never came up.
           xcrun simctl boot "$PHONE"; xcrun simctl bootstatus "$PHONE" -b | tail -1; sleep 60
           for i in 1 2 3; do
-            rm -rf run.xcresult; xcodebuild "${TO[@]}" -resultBundlePath run.xcresult test-without-building > ../try.txt 2>&1 || true
-            cat ../try.txt >> ../screens.txt; grep -q "Test Case" ../try.txt && break; echo "try $i did not start"
+            rm -rf run.xcresult; xcodebuild "${TO[@]}" -resultBundlePath run.xcresult test-without-building > ../../try.txt 2>&1 || true
+            cat ../../try.txt >> ../../screens.txt; grep -q "Test Case" ../../try.txt && break; echo "try $i did not start"
           done
-          grep -E "error:|Test Case|TEST" ../screens.txt | tail -60
-          xcrun xcresulttool export attachments --path run.xcresult --output-path ../shots || true
-          cd ../shots && python3 -c "
+          grep -E "error:|Test Case|TEST" ../../screens.txt | tail -60
+          xcrun xcresulttool export attachments --path run.xcresult --output-path ../../shots || true
+          cd ../../shots && python3 -c "
           import json,os
           for t in json.load(open('manifest.json')):
             for a in t['attachments']:
