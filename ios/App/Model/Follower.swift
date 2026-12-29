@@ -8,7 +8,7 @@ import UserNotifications
 /// Follows one flight or one satellite: in the Dynamic Island, on the Lock Screen, and with a reminder.
 @MainActor @Observable final class Follower {
     private(set) var current: Followed? { didSet { Store.save(current, "followed") } }
-    private(set) var state: FollowState?
+    private(set) var state: FollowState? { didSet { Store.save(state, "followState") } }
     /// Why the Dynamic Island is not showing it, if it is not.
     private(set) var note: String?
     @ObservationIgnored private var since = Date.now
@@ -16,7 +16,11 @@ import UserNotifications
     /// iOS ends a Live Activity after eight hours.
     private static let longest: TimeInterval = 7.75 * 3600
 
-    init() { current = Store.load("followed") }
+    /// The last countdown is kept too, so that the bar says something before the first answer comes.
+    init() {
+        current = Store.load("followed")
+        state = current == nil ? nil : Store.load("followState")
+    }
 
     func follow(_ f: Followed, place: Point? = nil, feet: Double? = nil, knots: Double? = nil) async throws {
         await stop()

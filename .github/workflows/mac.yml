@@ -77,13 +77,15 @@ jobs:
               n=a['suggestedHumanReadableName'].split('_')[0]
               if n[:2].isdigit(): os.rename(a['exportedFileName'],n+'.png')
           " || true
-          for i in $(seq 6); do ls ~/Library/Logs/DiagnosticReports/Osiris-*.ips >/dev/null 2>&1 && break; sleep 5; done
-          cat ~/Library/Logs/DiagnosticReports/Osiris-*.ips > crashes.txt 2>/dev/null || true
+          for i in $(seq 6); do ls ~/Library/Logs/DiagnosticReports/Osiris*.ips >/dev/null 2>&1 && break; sleep 5; done
+          cat ~/Library/Logs/DiagnosticReports/Osiris*.ips > crashes.txt 2>/dev/null || true
+          # What iOS said about the Dynamic Island countdown.
+          xcrun simctl spawn "$PHONE" log show --last 30m --style compact --predicate 'eventMessage CONTAINS[c] "pehermon" AND (process == "liveactivitiesd" OR process == "chronod" OR process == "SpringBoard" OR process == "OsirisWidgets")' 2>/dev/null | grep -iE "activit|widget|error|fail" | cut -c1-400 | tail -300 > activity.txt || true
           for f in *.png; do sips -Z 1100 "$f" >/dev/null; done; ls
           grep -q "TEST SUCCEEDED" ../screens.txt
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: report-screens, path: "shots/[0-9][0-9]-*.png\nshots/crashes.txt", retention-days: 7, overwrite: true }
+        with: { name: report-screens, path: "shots/[0-9][0-9]-*.png\nshots/crashes.txt\nshots/activity.txt", retention-days: 7, overwrite: true }
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: report-screens-log, path: screens.txt, retention-days: 7, overwrite: true }

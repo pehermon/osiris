@@ -37,7 +37,10 @@ final class ScreenTests: XCTestCase {
         XCTAssertTrue(app.buttons["follow"].exists, "No aircraft was found by tapping")
         if app.buttons["follow"].exists, app.buttons["follow"].isEnabled {
             app.buttons["follow"].tap(); wait(6); shot("06-following")
-            XCUIDevice.shared.press(.home); wait(4); shot("07-island")
+            XCUIDevice.shared.press(.home); wait(15); shot("07-island")
+            // Pressed for a moment, the island opens.
+            XCUIApplication(bundleIdentifier: "com.apple.springboard").coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.035)).press(forDuration: 1.5)
+            wait(3); shot("24-island-open")
         }
     }
     @MainActor func test3Search() {
