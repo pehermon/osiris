@@ -25,13 +25,14 @@ final class ScreenTests: XCTestCase {
         app.buttons["bar.feed"].tap(); wait(15); shot("03-feed")
     }
     @MainActor func test2Flights() {
-        let app = launch(at: "40.7,-74,8", layers: "flights,military,jets")
+        let app = launch(at: "40.7,-74,8", layers: "flights")
         wait(60); shot("04-flights")
         // The middle of the screen is over New York: tap outward until an aircraft answers.
         let map = app.windows.firstMatch
         for (x, y) in [(0.5, 0.45), (0.4, 0.4), (0.6, 0.5), (0.45, 0.55), (0.6, 0.35), (0.35, 0.5), (0.7, 0.45), (0.3, 0.35), (0.5, 0.6), (0.2, 0.45), (0.8, 0.4), (0.25, 0.6), (0.75, 0.55), (0.5, 0.3), (0.15, 0.3), (0.85, 0.65), (0.4, 0.68), (0.65, 0.65)] {
             map.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap(); wait(2)
-            if app.buttons["follow"].exists { break }
+            // The button goes away again when the flight has no published route.
+            if app.buttons["follow"].exists { wait(6); if app.buttons["follow"].exists { break } }
         }
         wait(10); shot("05-flight")
         XCTAssertTrue(app.buttons["follow"].exists, "No aircraft was found by tapping")

@@ -33,6 +33,7 @@ private struct DetailCard: View {
             if let r = model.more?.route { RouteLine(route: r) }
             actions
             if let p = problem ?? (model.isFollowed(detail) ? follower.note : nil) { PlainNote(text: p) }
+            else if routeless { PlainNote(text: "No route is published for this flight, so there is no landing to follow it to") }
             if let p = model.more?.passes, !p.isEmpty { PassesView(passes: p) }
             if let t = detail.text, !t.isEmpty { Text(t).font(.subheadline).foregroundStyle(Theme.text).textSelection(.enabled) }
             if let i = detail.image.flatMap(URL.init(string:)), detail.camera == nil {
@@ -45,10 +46,13 @@ private struct DetailCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
+    /// A flight whose route was looked for and not found.
+    private var routeless: Bool { detail.follow == .flight && !model.loadingMore && model.more?.route == nil }
+
     private var actions: some View {
         HStack(spacing: 10) {
-            if detail.follow != nil {
-                let on = model.isFollowed(detail)
+            let on = model.isFollowed(detail)
+            if detail.follow != nil, on || !routeless {
                 Button {
                     problem = nil
                     Task {
