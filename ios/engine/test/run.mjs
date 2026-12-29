@@ -217,6 +217,10 @@ if (process.argv[2] === 'cameras') {
   check('a layer with no source says why', cams.ok || typeof cams.error === 'string', JSON.stringify(cams).slice(0, 200));
   const fdst = await call('feed');
   check('the feed mixes sources', fdst.ok?.stories.some(s => s.layer === 'news') && fdst.ok.stories.some(s => s.layer === 'earthquakes'), JSON.stringify(fdst).slice(0, 300));
+  const code = async () => { await call('flight', { hex: 'abc750' }); return (await call('detail', { layer: 'flights', id: 'abc750' })).ok; };
+  const first = await code(), later = await code();
+  check('a hijack code heard once is not an alert', first && !first.poi && !first.text, JSON.stringify(first).slice(0, 300));
+  check('one that lasts is, as unconfirmed', later?.poi === true && /unconfirmed/.test(later.note) && /by mistake/.test(later.text), JSON.stringify(later).slice(0, 300));
   const found = await call('search', { text: 'IBE6500' });
   check('search finds a flight', found.ok?.[0]?.layer === 'flights', JSON.stringify(found).slice(0, 300));
   check('search finds a place', (await call('search', { text: 'Tokyo' })).ok?.some(h => h.kind === 'place'));

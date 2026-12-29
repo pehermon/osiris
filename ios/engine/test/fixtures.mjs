@@ -22,11 +22,14 @@ const iss = `ISS (ZARYA),1998-067A,${epoch},15.50091157,.0004381,51.6402,189.704
 const orbits = [OMM, iss, iss.replace('ISS (ZARYA)', 'PROGRESS-MS 30').replace('25544', '62000'), `HST,1990-020B,${epoch},15.25,.0002,28.47,100,50,310,0,U,20580,999,1,.1E-3,.1E-4,0`, `STARLINK-99999,2026-001A,${epoch},15.06,.0001,53.05,10,90,20,0,U,100123,999,1,.1E-3,.1E-4,0`].join('\r\n');
 const plane = (hex, flight, t, lat, lon, more) => ({ hex, flight, t, lat, lon, r: 'EC-ABC', alt_baro: 36000, gs: 480, track: 270, seen_pos: 1, ...more });
 
+let asked7500 = 0;
 export async function fixture(r) {
   const u = r.url;
   if (u.includes('cameras.test')) return reply(r, gzipSync(JSON.stringify({ cameras: Array.from({ length: 200 }, (_, i) => ({ id: `t${i}`, name: `A${i}`, lat: 52.5 + i / 1000, lng: 4.5 + i / 1000, feed_url: 'https://cameras.test/a.jpg' })) })), 'application/octet-stream');
   if (u.includes('celestrak.org')) return reply(r, orbits, 'text/csv');
   if (u.includes('/api/v3/lat/')) return reply(r, { ac: [plane('34610a', 'IBE6500 ', 'A333', 18.6, -69.5, {}), plane('e80444', 'N425RS', 'C172', 18.5, -69.8, { gs: 100, alt_baro: 3000, squawk: '7700' })] });
+  // First heard with the hijack code a minute and a half ago, and still sending it when asked again.
+  if (u.includes('/api/v2/hex/abc750')) return reply(r, { ac: [plane('abc750', 'TST7500 ', 'B738', 40, -75, { squawk: '7500', seen_pos: asked7500++ ? 1 : 90 })] });
   if (u.includes('/api/v2/hex/34610a') || u.includes('/api/v2/callsign/IBE6500')) return reply(r, { ac: [plane('34610a', 'IBE6500 ', 'A333', 30, -40, {})] });
   if (u.includes('api.adsbdb.com/v0/callsign')) return reply(r, { response: { flightroute: { origin: { icao_code: 'MDSD', iata_code: 'SDQ', latitude: 18.43, longitude: -69.67, name: 'Las Américas', municipality: 'Santo Domingo' }, destination: { icao_code: 'LEMD', iata_code: 'MAD', latitude: 40.47, longitude: -3.56, name: 'Barajas', municipality: 'Madrid' } } } });
   if (u.includes('earthquake.usgs.gov')) return reply(r, { features: [quake('a', 6.1, -67.9, 18.4), quake('b', 2.7, -68, 18)] });

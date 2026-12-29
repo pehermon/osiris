@@ -37,8 +37,23 @@ const ask = (path: string) => paced(async () => {
   return (d.ac ?? []) as Raw[];
 });
 
-const EMERGENCY: Record<string, string> = { 7500: 'Hijacking reported', 7600: 'Radio failure', 7700: 'Emergency' };
-export const emergency = (raw: Raw) => EMERGENCY[str(raw.squawk)];
+/*
+ * A code says what the transponder sends, not what is happening on board. They are
+ * sent by mistake too: a crew turning the dial to another number passes through 7500.
+ */
+const CODES: Record<string, { short: string; means: string }> = {
+  7500: { short: 'Hijack code 7500, unconfirmed', means: 'a hijacking' },
+  7600: { short: 'Radio failure code 7600', means: 'a lost radio' },
+  7700: { short: 'Emergency code 7700', means: 'an emergency of any kind, often a medical or technical one' },
+};
+/** The hijack code counts once it is still being sent a minute later. */
+const LASTING_MS = 60_000;
+const code = (p: Plane) => (str(p.raw.squawk) === '7500' && p.seen - p.raw.squawk_since < LASTING_MS ? undefined : CODES[str(p.raw.squawk)]);
+export const emergency = (p: Plane) => code(p)?.short;
+export const explained = (p: Plane) => {
+  const c = code(p);
+  return c && `The transponder is sending ${p.raw.squawk}, the code for ${c.means}. Codes are also sent by mistake or in tests, and Osiris has no other source to confirm this one.`;
+};
 
 function take(list: Raw[], source: string, now = Date.now()) {
   for (const a of list) {
@@ -52,6 +67,7 @@ function take(list: Raw[], source: string, now = Date.now()) {
     if (had && raw.model === 'Unknown' && had.raw.model !== 'Unknown') Object.assign(raw, { model: had.raw.model, registration: had.raw.registration, category: had.raw.category });
     raw.climb = num(a.baro_rate) ?? num(a.geom_rate) ?? null;
     raw.desc = str(a.desc);
+    raw.squawk_since = had && had.raw.squawk === raw.squawk ? had.raw.squawk_since : seen;
     planes.set(raw.icao24, { hex: raw.icao24, raw, seen, source });
   }
   if (planes.size > 25_000) prune();
