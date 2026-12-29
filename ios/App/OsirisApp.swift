@@ -2,29 +2,47 @@ import SwiftUI
 import UserNotifications
 
 @main struct OsirisApp: App {
-    @State private var model = AppModel()
+    /// Made with the first window, never before: a map or web view that exists before the app has
+    /// finished launching gets touch handling that stops the app at the first tap on it.
+    @State private var model: AppModel?
+    @State private var follower = Follower()
     @UIApplicationDelegateAdaptor(Delegate.self) private var delegate
     @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
         WindowGroup {
-            RootView().environment(model).environment(model.settings).environment(model.follower)
-                .preferredColorScheme(.dark).tint(Theme.text)
-                .onOpenURL { model.open($0) }
-                .task { delegate.open = { model.open($0, $1) }; Launch.apply(to: model); await model.run() }
-                .task { await model.follower.resume() }
+            ZStack {
+                Theme.ink.ignoresSafeArea()
+                if let model {
+                    RootView().environment(model).environment(model.settings).environment(follower)
+                        .task { delegate.open = { model.open($0, $1) }; Launch.apply(to: model); await model.run() }
+                        .task { await follower.resume() }
+                }
+            }
+            .preferredColorScheme(.dark).tint(Theme.text)
+            .onAppear { _ = ready() }
+            .onOpenURL { ready().open($0) }
         }
         .onChange(of: phase) { _, now in
-            model.awake = now == .active
-            if now == .active { Task { await model.follower.refresh() } }
+            model?.awake = now == .active
+            if now == .active { Task { await follower.refresh() } }
             if now == .background { Background.schedule() }
         }
-        .backgroundTask(.appRefresh(Background.id)) { await Background.run(model.follower) }
+        .backgroundTask(.appRefresh(Background.id)) { await Background.run(follower) }
+    }
+
+    private func ready() -> AppModel {
+        if let model { return model }
+        let new = AppModel(follower: follower)
+        model = new
+        return new
     }
 }
 
 final class Delegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
-    @MainActor var open: ((String, String) -> Void)?
+    /// What to do with a tapped notification. One tapped before the first window waits for it.
+    @MainActor var open: ((String, String) -> Void)? { didSet { if let w = waiting { waiting = nil; open?(w.0, w.1) } } }
+    @MainActor private var waiting: (String, String)?
     func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
         return true
@@ -33,7 +51,7 @@ final class Delegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterD
     nonisolated func userNotificationCenter(_ c: UNUserNotificationCenter, didReceive r: UNNotificationResponse) async {
         let info = r.notification.request.content.userInfo
         guard let layer = info["layer"] as? String, let id = info["id"] as? String else { return }
-        await MainActor.run { open?(layer, id) }
+        await MainActor.run { if let open { open(layer, id) } else { waiting = (layer, id) } }
     }
 }
 

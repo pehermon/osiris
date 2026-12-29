@@ -73,7 +73,7 @@ const TOOL: Record<string, Tool> = {
     const d = await ask('/api/space-weather', s);
     const kp = num(d.kp_index);
     return report('Space weather', [
-      ...section(undefined, rows(row('Geomagnetic activity', d.storm_level, { note: kp === undefined ? '' : `Kp ${kp.toFixed(1)}`, tone: kp === undefined ? undefined : kp >= 6 ? 'bad' : kp >= 4 ? 'warn' : 'good' }), row('Measured', d.kp_timestamp))),
+      ...section(undefined, rows(row('Geomagnetic activity', d.storm_level, { note: kp === undefined ? '' : `Kp ${kp.toFixed(1)}`, tone: kp === undefined ? undefined : kp >= 6 ? 'bad' : kp >= 4 ? 'warn' : 'good' }), row('Measured', d.kp_timestamp ? ago(when(str(d.kp_timestamp).replace(/Z?$/, 'Z'))) : ''))),
       ...section('Solar flares', ((d.solar_flares ?? []) as Raw[]).map(f => ({ label: `Class ${f.class}`, value: ago(when(f.peak)), tone: /^X/.test(f.class) ? 'bad' as Tone : /^M/.test(f.class) ? 'warn' as Tone : undefined }))),
       ...section('Bulletins', ((d.alerts ?? []) as Raw[]).slice(0, 6).map(a => ({ label: plain(a.message).replace(/^Space Weather Message Code: \w+ Serial Number: \d+ Issue Time: [\w ]+UTC\s*/i, ''), note: ago(when(str(a.issue_datetime).replace(' ', 'T') + 'Z')) }))),
     ], { summary: kp !== undefined && kp >= 5 ? 'Strong enough for aurora away from the poles, and to disturb GPS and radio.' : undefined, source: 'NOAA Space Weather Prediction Center' });

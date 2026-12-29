@@ -23,7 +23,7 @@ struct LayerStatus: Equatable { var shown = 0, total = 0, at: Date?, note: Strin
 @MainActor @Observable final class AppModel {
     let engine = Engine()
     let settings = Settings()
-    let follower = Follower()
+    let follower: Follower
     @ObservationIgnored let map = MapController()
     let catalogue: Catalogue
 
@@ -56,7 +56,8 @@ struct LayerStatus: Equatable { var shown = 0, total = 0, at: Date?, note: Strin
     /// The height of the panel over the map, so that what is picked is not under it.
     @ObservationIgnored var covered: CGFloat = 390
 
-    init() {
+    init(follower: Follower) {
+        self.follower = follower
         let data = Bundle.main.url(forResource: "catalogue", withExtension: "json").flatMap { try? Data(contentsOf: $0) }
         guard let data, let c = try? Catalogue(data: data) else { fatalError("The app was built without its catalogue") }
         catalogue = c

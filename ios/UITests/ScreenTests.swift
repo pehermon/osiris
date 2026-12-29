@@ -25,9 +25,9 @@ final class ScreenTests: XCTestCase {
         app.buttons["bar.feed"].tap(); wait(15); shot("03-feed")
     }
     @MainActor func test2Flights() {
-        let app = launch(at: "40.4,-3.7,7", layers: "flights,military,jets")
+        let app = launch(at: "40.7,-74,8", layers: "flights,military,jets")
         wait(60); shot("04-flights")
-        // The middle of the screen is over Madrid: tap outward until an aircraft answers.
+        // The middle of the screen is over New York: tap outward until an aircraft answers.
         let map = app.windows.firstMatch
         for (x, y) in [(0.5, 0.45), (0.4, 0.4), (0.6, 0.5), (0.45, 0.55), (0.6, 0.35), (0.35, 0.5), (0.7, 0.45), (0.3, 0.35), (0.5, 0.6)] {
             map.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap(); wait(2)

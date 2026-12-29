@@ -106,7 +106,7 @@ struct PanelView: View {
     @Environment(AppModel.self) private var model
     @State private var path: [Route] = []
     @State private var detent: PresentationDetent
-    /// One set of heights for every panel: a chosen height outside the set stops the app.
+    /// One set of heights for every panel: the chosen height has to be one of them.
     private static let half = PresentationDetent.fraction(0.46)
 
     init(panel: Panel) {

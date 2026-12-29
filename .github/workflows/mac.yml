@@ -75,7 +75,7 @@ jobs:
           grep -q "TEST SUCCEEDED" ../screens.txt
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: report-screens, path: "shots/[0-9c]*.*", retention-days: 7, overwrite: true }
+        with: { name: report-screens, path: "shots/[0-9][0-9]-*.png\nshots/crashes.txt", retention-days: 7, overwrite: true }
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: report-screens-log, path: screens.txt, retention-days: 7, overwrite: true }
