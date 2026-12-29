@@ -54,7 +54,7 @@ struct LayerStatus: Equatable { var shown = 0, total = 0, at: Date?, note: Strin
     @ObservationIgnored private var followDue = Date.distantPast
     @ObservationIgnored var awake = true
     /// The height of the panel over the map, so that what is picked is not under it.
-    @ObservationIgnored var covered: CGFloat = 340
+    @ObservationIgnored var covered: CGFloat = 390
 
     init() {
         let data = Bundle.main.url(forResource: "catalogue", withExtension: "json").flatMap { try? Data(contentsOf: $0) }

@@ -62,7 +62,7 @@ private struct FollowBar: View {
                     if let n = follower.note ?? follower.state?.note { Text(n).font(.caption).foregroundStyle(Theme.muted).lineLimit(2) }
                 }
                 Spacer()
-                if let s = follower.state, s.end > .now { Text(timerInterval: Date.now...s.end, countsDown: true).font(.subheadline.monospacedDigit()).foregroundStyle(Theme.text).frame(maxWidth: 80, alignment: .trailing) }
+                if let s = follower.state, s.end > .now { Text(timerInterval: Date.now...max(s.end, .now + 1), countsDown: true).font(.subheadline.monospacedDigit()).foregroundStyle(Theme.text).frame(maxWidth: 80, alignment: .trailing) }
                 Button { Task { await follower.stop() } } label: { Image(systemName: "xmark").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted).frame(width: 36, height: 36).contentShape(.rect) }.accessibilityLabel("Stop following")
             }
             .padding(.leading, 14).padding(.trailing, 6).padding(.vertical, 6).background(Theme.panel.opacity(0.94), in: .rect(cornerRadius: 14))
@@ -105,7 +105,15 @@ struct PanelView: View {
     var panel: Panel
     @Environment(AppModel.self) private var model
     @State private var path: [Route] = []
-    @State private var detent: PresentationDetent = .medium
+    @State private var detent: PresentationDetent
+    /// One set of heights for every panel: a chosen height outside the set stops the app.
+    private static let half = PresentationDetent.fraction(0.46)
+
+    init(panel: Panel) {
+        self.panel = panel
+        let tall = switch panel { case .search, .tools, .saved: true; default: false }
+        _detent = State(initialValue: tall ? .large : Self.half)
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -125,10 +133,9 @@ struct PanelView: View {
         }
         .onAppear {
             if case .tools(let r?) = panel { path = [r] }
-            detent = switch panel { case .search, .tools, .saved: .large; case .thing: .fraction(0.42); default: .medium }
         }
-        .presentationDetents(panel == .thing ? [.fraction(0.42), .large] : [.medium, .large], selection: $detent)
-        .presentationBackgroundInteraction(panel == .thing ? .enabled(upThrough: .fraction(0.42)) : .enabled(upThrough: .medium))
+        .presentationDetents([Self.half, .large], selection: $detent)
+        .presentationBackgroundInteraction(.enabled(upThrough: Self.half))
         .presentationBackground(Theme.panel).presentationDragIndicator(.visible).presentationContentInteraction(.scrolls)
         .preferredColorScheme(.dark).tint(Theme.text)
     }

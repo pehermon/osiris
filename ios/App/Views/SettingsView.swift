@@ -13,26 +13,28 @@ struct SettingsView: View {
         @Bindable var settings = settings
         let p = model.catalogue.providers.first { $0.id == settings.provider }
         Form {
-            Section {
-                Picker("Provider", selection: $settings.provider) { ForEach(model.catalogue.providers) { Text($0.name).tag($0.id) } }
-                SecureField(p.map { "Key, \($0.keyHint)" } ?? "Key", text: $draft).onSubmit(verify)
-                if let u = p.flatMap({ URL(string: $0.keyUrl) }) { Link("Get a key", destination: u) }
-                Picker("Model", selection: $settings.model) {
-                    Text("Default, \(p?.defaultModel ?? "")").tag("")
-                    ForEach(choices(p), id: \.self) { Text($0).tag($0) }
+            Group {
+                Section {
+                    Picker("Provider", selection: $settings.provider) { ForEach(model.catalogue.providers) { Text($0.name).tag($0.id) } }
+                    SecureField(p.map { "Key, \($0.keyHint)" } ?? "Key", text: $draft).onSubmit(verify)
+                    if let u = p.flatMap({ URL(string: $0.keyUrl) }) { Link("Get a key", destination: u) }
+                    Picker("Model", selection: $settings.model) {
+                        Text("Default, \(p?.defaultModel ?? "")").tag("")
+                        ForEach(choices(p), id: \.self) { Text($0).tag($0) }
+                    }
+                    Button { verify() } label: { HStack { Text("Save and check the key"); Spacer(); if checking { ProgressView().controlSize(.small) } } }.disabled(checking)
+                    if let check { PlainNote(text: check) }
+                } header: { Text("Forecasts and assistant") } footer: { Text("Your own key, kept in this phone’s keychain and sent only to the provider. Forecasts make many calls, so watch your usage.") }
+
+                Section {
+                    ForEach(Settings.keys) { KeyRow(key: $0) }
+                } header: { Text("Optional data keys") } footer: { Text("Everything else works without a key.") }
+
+                Section {
+                    NavigationLink("Sources and licenses", value: Route.credits)
+                    LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
                 }
-                Button { verify() } label: { HStack { Text("Save and check the key"); Spacer(); if checking { ProgressView().controlSize(.small) } } }.disabled(checking)
-                if let check { PlainNote(text: check) }
-            } header: { Text("Forecasts and assistant") } footer: { Text("Your own key, kept in this phone’s keychain and sent only to the provider. Forecasts make many calls, so watch your usage.") }
-
-            Section {
-                ForEach(Settings.keys) { KeyRow(key: $0) }
-            } header: { Text("Optional data keys") } footer: { Text("Everything else works without a key.") }
-
-            Section {
-                NavigationLink("Sources and licenses", value: Route.credits)
-                LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
-            }
+            }.listRowBackground(Theme.raised).listRowSeparatorTint(Theme.line)
         }
         .foregroundStyle(Theme.text).scrollContentBackground(.hidden).background(Theme.panel)
         .navigationTitle("Settings").navigationBarTitleDisplayMode(.inline)

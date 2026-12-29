@@ -62,11 +62,13 @@ jobs:
               n=a['suggestedHumanReadableName'].split('_')[0]
               if n[:2].isdigit(): os.rename(a['exportedFileName'],n+'.png')
           " || true
+          for i in $(seq 6); do ls ~/Library/Logs/DiagnosticReports/Osiris-*.ips >/dev/null 2>&1 && break; sleep 5; done
+          cat ~/Library/Logs/DiagnosticReports/Osiris-*.ips > crashes.txt 2>/dev/null || true
           for f in *.png; do sips -Z 1100 "$f" >/dev/null; done; ls
           grep -q "TEST SUCCEEDED" ../screens.txt
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: report-screens, path: "shots/[0-9]*.png", retention-days: 7, overwrite: true }
+        with: { name: report-screens, path: "shots/[0-9c]*.*", retention-days: 7, overwrite: true }
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: report-screens-log, path: screens.txt, retention-days: 7, overwrite: true }

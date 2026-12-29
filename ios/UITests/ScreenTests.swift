@@ -26,7 +26,7 @@ final class ScreenTests: XCTestCase {
     }
     @MainActor func test2Flights() {
         let app = launch(at: "40.4,-3.7,7", layers: "flights,military,jets")
-        wait(25); shot("04-flights")
+        wait(60); shot("04-flights")
         // The middle of the screen is over Madrid: tap outward until an aircraft answers.
         let map = app.windows.firstMatch
         for (x, y) in [(0.5, 0.45), (0.4, 0.4), (0.6, 0.5), (0.45, 0.55), (0.6, 0.35), (0.35, 0.5), (0.7, 0.45), (0.3, 0.35), (0.5, 0.6)] {
@@ -41,7 +41,7 @@ final class ScreenTests: XCTestCase {
     }
     @MainActor func test3Search() {
         let app = launch(at: "18.5,-69.9,5", layers: "earthquakes,flights,rain,day_night")
-        wait(12); shot("08-rain")
+        wait(45); shot("08-rain")
         app.buttons["search"].tap()
         let field = app.textFields["search.field"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
@@ -51,11 +51,11 @@ final class ScreenTests: XCTestCase {
     @MainActor func test4Tools() {
         let app = launch(at: "35,30,3", layers: "war_zones,frontlines")
         XCTAssertTrue(app.buttons["bar.tools"].waitForExistence(timeout: 20))
-        wait(8); shot("11-war")
+        wait(25); shot("11-war")
         app.buttons["bar.tools"].tap(); wait(2); shot("12-tools")
         open(app, "tool.forecasts"); wait(2); shot("16-forecasts"); back(app)
         open(app, "tool.markets"); wait(15); shot("13-markets"); back(app)
-        open(app, "tool.space_weather"); wait(10); shot("14-space-weather"); back(app)
+        open(app, "tool.space_weather"); wait(20); shot("14-space-weather"); back(app)
         open(app, "tool.dns")
         let f = app.textFields["tool.field"]
         if f.waitForExistence(timeout: 5) { f.tap(); f.typeText("example.com\n"); wait(10); shot("15-dns") }

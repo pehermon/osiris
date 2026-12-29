@@ -62,6 +62,6 @@ private struct Along: View {
     var state: FollowState, over: Bool
     var body: some View {
         if over { ProgressView(value: 1).tint(Tone.burgundy).labelsHidden() }
-        else { ProgressView(timerInterval: state.start...state.end, countsDown: false, label: { EmptyView() }, currentValueLabel: { EmptyView() }).tint(Tone.burgundy) }
+        else { ProgressView(timerInterval: state.start...max(state.end, state.start.addingTimeInterval(1)), countsDown: false, label: { EmptyView() }, currentValueLabel: { EmptyView() }).tint(Tone.burgundy) }
     }
 }

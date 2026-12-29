@@ -30,12 +30,14 @@ private struct PlaceEditor: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section { TextField("Name", text: $place.name); LabeledContent("Position", value: place.point.spoken) }
-                Section { Toggle("Home, used for satellite passes", isOn: $place.home).tint(Theme.navy) }
-                Section {
-                    Toggle("Tell me of earthquakes near it", isOn: $place.alerts).tint(Theme.navy)
-                    if place.alerts { LabeledContent("Within \(Int(place.radiusKm)) km") { Slider(value: $place.radiusKm, in: 50...1000, step: 50).tint(Theme.muted).frame(width: 170).accessibilityLabel("Distance") } }
-                } footer: { Text("Checked while Osiris is open and whenever iOS lets it work in the background, so it can come late. It is not a warning system.") }
+                Group {
+                    Section { TextField("Name", text: $place.name); LabeledContent("Position", value: place.point.spoken) }
+                    Section { Toggle("Home, used for satellite passes", isOn: $place.home).tint(Theme.navy) }
+                    Section {
+                        Toggle("Tell me of earthquakes near it", isOn: $place.alerts).tint(Theme.navy)
+                        if place.alerts { LabeledContent("Within \(Int(place.radiusKm)) km") { Slider(value: $place.radiusKm, in: 50...1000, step: 50).tint(Theme.muted).frame(width: 170).accessibilityLabel("Distance") } }
+                    } footer: { Text("Checked while Osiris is open and whenever iOS lets it work in the background, so it can come late. It is not a warning system.") }
+                }.listRowBackground(Theme.raised).listRowSeparatorTint(Theme.line)
             }
             .scrollContentBackground(.hidden).background(Theme.panel).navigationTitle("Place").navigationBarTitleDisplayMode(.inline)
             .toolbar {

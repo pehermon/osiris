@@ -16,7 +16,7 @@ const host = (s: string) => s.replace(/^https?:\/\//i, '').replace(/[/?#].*$/, '
 const sanctions = (m: Raw | null | undefined): Section[] => section('On a sanctions list', ((m?.hits ?? []) as Raw[]).flatMap(h => ((h.entries ?? []) as Raw[]).map(e => ({ label: e.name, value: ((e.programs ?? []) as string[]).join(', '), note: `Matches “${h.matched_value}”`, tone: 'bad' as Tone }))));
 
 export function price(n: number): string { const a = Math.abs(n); return n.toLocaleString('en-US', { minimumFractionDigits: a < 1 ? 4 : 2, maximumFractionDigits: a < 1 ? 4 : 2 }); }
-const change = (c: unknown): Partial<Row> => { const n = num(c); return n === undefined ? {} : { note: `${n >= 0 ? '+' : ''}${n.toFixed(2)}%`, tone: n >= 0 ? 'good' : 'bad' }; };
+const change = (c: unknown): Partial<Row> => { const n = num(c); return n === undefined ? {} : { note: `${n >= 0 ? '+' : ''}${n.toFixed(2)}%`, tone: n <= -3 ? 'bad' : n <= -2 ? 'warn' : undefined }; };
 
 /** A plain account of any answer, for what has no wording of its own. */
 export function generic(data: Raw): Section[] {
