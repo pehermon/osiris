@@ -1,0 +1,3 @@
+engine up in 243 ms
+APP flights close up       11 of 12
+65453 cameras from 129 of 147 operators; no answer from: us-central, alaska, canada-511, nevada, louisiana, florida, georgia, northcarolina, arizona, idaho, new-england, pennsylvania, connecticut, puerto-rico, northeast-england, chungju, geneva, eso

@@ -1,0 +1,133 @@
+
+> live
+> node build.mjs && node test/run.mjs live
+
+engine.js 3.26 MB, 88 routes
+engine up in 246 ms
+200    1.0s  earthquakes                                                earthquakes 28
+200    1.6s  flights                                                    commercial_flights 6213
+200    1.7s  fires                                                      fires 1801
+200    2.6s  weather                                                    events 58
+200    5.0s  news                                                       news 107
+200    1.6s  conflicts                                                  zones 15
+200   16.9s  satellites                                                 satellites 18552
+200    2.2s  gdelt                                                      events 117
+200    3.8s  gdelt-events                                               events 600
+200    1.0s  frontlines                                                 frontlines,timestamp
+200    1.0s  space-weather                                              solar_flares 1
+200    1.7s  markets                                                    scm_alerts 1
+200    1.0s  country-risk                                               countries 20
+200    1.0s  infrastructure                                             infrastructure 64
+200    0.2s  maritime                                                   ports 52
+200    0.2s  live-news                                                  feeds 15
+200   11.6s  cyber-threats                                              threats 10
+200    1.4s  cyber-attacks                                              indicators 93
+200   15.4s  malware                                                    threats 337
+200    1.3s  rain                                                       frames 13
+200    1.3s  wind                                                       times 65
+200    1.3s  transit?bbox=-71.3,42.2,-70.9,42.5                         vehicles 302
+200    1.0s  crypto                                                     0,1,2
+200    9.3s  chain/daily                                                exploits 40
+200    3.9s  scm-suppliers                                              suppliers 14
+200    1.3s  osint/dns?domain=example.com                               domain,records,timestamp,summary
+200    3.6s  osint/whois?domain=example.com                             domain,timestamp,http,security_score,sanctions_match
+500   10.1s  osint/certs?domain=example.com                             error: Lookup failed
+200    5.0s  osint/ip?ip=1.1.1.1                                        ip,timestamp,geo,reputation,sanctions_match
+200    1.4s  osint/cve?cve=CVE-2021-44228                               references 5
+200    5.0s  osint/sanctions?query=rosneft                              matches 3
+200    1.3s  osint/portscan?target=1.1.1.1                              ports 6
+200    1.9s  osint/bgp?query=AS13335                                    query,timestamp,asn,prefixes,peers,type
+200    5.0s  osint/threats?query=1.1.1.1                                timestamp,tor_exit_node,otx,threat_level
+200    5.0s  osint/crypto?address=1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa    transactions 25
+200    1.4s  air-quality?lat=18.48&lng=-69.93                           stations 0
+200    5.2s  region-dossier?lat=18.48&lng=-69.93                        coordinates,location,country,head_of_state,wikipedia,attribution
+200    1.9s  flight-route?callsign=IBE6500&lat=30&lng=-40&speed=480     arc 73
+200    7.5s  cctv?region=netherlands,texas,utah                         cameras 5598
+GET https://opendata.adsb.fi/api/v2/mil 200 application/json 33926 bytes
+GET https://nowcoast.noaa.gov/geoserver/satellite/wms?SERVICE=WMS&VERSION= 200 image/png 46498 bytes
+GET https://tiles.openfreemap.org/planet 200 application/json 19254 bytes
+GET https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/Map 200 image/jpeg 14180 bytes
+GET https://s3.amazonaws.com/elevation-tiles-prod/terrarium/3/3/3.png 200 image/png 98166 bytes
+APP layer ships              0.0s  0 of 0, Needs your free aisstream.io key, in Settings
+APP layer ports              0.0s  52 of 52
+APP layer chokepoints        0.0s  10 of 10
+APP layer cables             0.1s  717 of 717
+APP layer flights            7.6s  504 of 6156
+APP layer jets               7.6s  4 of 78
+APP layer private            7.6s  27 of 485
+APP layer military           7.6s  0 of 1
+APP layer earthquakes        0.5s  101 of 101
+APP layer sat_science        9.0s  49 of 49
+APP layer weather            0.0s  58 of 58
+APP layer fires              1.2s  1801 of 1801
+APP layer war_zones          0.1s  15 of 15
+APP layer frontlines         0.1s  126 of 126
+APP layer news               0.0s  69 of 69
+APP layer gdelt_events       0.2s  600 of 600
+APP layer live_news          0.0s  15 of 15
+APP layer infrastructure     0.0s  64 of 64
+APP layer transit            0.0s  302 of 302
+APP layer malware            0.0s  337 of 337
+APP layer cyber_attacks      0.0s  93 of 93
+APP layer cf_outages         0.0s  0 of 0, Needs a free Cloudflare token, in Settings
+APP layer cf_attacks         0.0s  0 of 0, Needs a free Cloudflare token, in Settings
+APP layer wind               0.7s  54 of 54
+APP layer day_night          0.0s  1 of 1
+APP layer incidents          1.6s  117 of 117
+APP tool markets             0.0s  Markets: 34 rows
+APP tool country_risk        0.0s  Country risk: 32 rows, Scores out of 100 are set by hand, last reviewed 2026-09-15: an orderi
+APP tool space_weather       0.1s  Space weather: 3 rows
+APP tool trending            0.6s  What the world bets on: 8 rows
+APP tool ip                  0.0s  1.1.1.1: 8 rows
+APP tool portscan            0.0s  1.1.1.1: 9 rows
+APP tool vuln                0.0s  1.1.1.1: 3 rows, Shodan ties no known weakness to this host. That is not proof there is
+APP tool sweep               0.6s  1.1.1.0/24: 258 rows, Read from Shodan's records. Nothing was sent to these machines.
+APP tool supply              1.8s  Supply chain: 14 rows, Quakes, fires, disaster alerts and reported conflict near fifteen key 
+APP tool bgp                 0.5s  AS13335: 6 rows
+APP tool self                0.2s  My connection: 4 rows, What any site you open can see. The place is worked out from the addre
+APP tool dns                 0.1s  example.com: 10 rows
+APP tool whois               0.1s  example.com: 9 rows, The registry gave no record for this name.
+APP tool mac                 0.5s  00:1A:2B:3C:4D:5E: 3 rows
+APP tool headers             0.1s  example.com: 9 rows, Headers a site can send to protect its visitors. Missing ones are wort
+APP tool certs               0.1s  example.com: 0 rows
+APP tool cve                 0.4s  CVE-2021-44228: 10 rows
+APP tool threats             0.7s  1.1.1.1: 5 rows
+APP tool hudsonrock          0.1s  error: Hudson Rock returned 403
+APP tool leaks               0.2s  test@example.com: 219 rows
+APP tool sanctions           0.1s  rosneft: 3 rows, 3 entries with this name. A shared name is not the same person.
+APP layer sat_military      14.9s  106 of 106
+APP layer sat_navigation     8.2s  156 of 156
+APP tool phone               0.0s  +1 809-555-0100: 5 rows, Worked out from the number itself on this phone. Nobody was asked abou
+APP tool github              1.0s  The Octocat: 12 rows
+APP tool chain               0.0s  Chain threat brief: 46 rows, The last 30 days.
+APP tool chart               0.1s  BTC-USD: 3 rows
+APP feed                     0.0s  117 stories
+APP tool crypto              0.4s  Bitcoin: 42 rows
+APP passes                   0.0s  10 passes
+APP dossier                  0.6s  Santo Domingo, Nacional, Dominican Republic: 13 rows
+APP layer sat_comms         11.0s  12036 of 12036
+APP tool username            7.0s  octocat: 28 rows, The same handle on two sites can be two people.
+APP layer sat_earth         13.8s  355 of 355
+APP tool kev                10.3s  Exploited now: 10 rows, Weaknesses attackers are using, added in the last month.
+CARD ports            Shanghai | China · 47.3M TEU | Kind: Container; Traffic: 47.3M TEU a year; World rank: 1; Country: China
+CARD chokepoints      Strait of Hormuz | 21M bpd oil · HIGH risk | Carries: 21M bpd oil; Risk: HIGH (set by hand)
+CARD flights          UAE1KM | 40,000 ft | Altitude: 40,000 ft (12,192 m); Speed: 429 kn (794 km/h); Squawk: 3232; Address: 896477; Last heard: just now; Source: OpenSky
+CARD jets             T7ANG | 45,000 ft | Altitude: 45,000 ft (13,716 m); Speed: 481 kn (891 km/h); Squawk: 1000; Address: 5003EB; Last heard: just now; Source: OpenSky
+CARD private          VYSAVAC3 |  | Speed: 4 kn (7 km/h); Address: 49F076; Last heard: 1 min ago; Source: OpenSky
+CARD earthquakes      M 2.5 | 7 km SW of Volcano, Hawaii · 2 h ago | Place: 7 km SW of Volcano, Hawaii; When: 2026-12-29 02:41 UTC; Depth: 1 km; Source: USGS
+CARD sat_science      International Space Station | Space station · 430 km up | Mission: Space station; Height: 430 km; Speed: 7.65 km/s; One orbit: 93 min; Inclination: 51.6°; Launched: 1998; Catalogue number: 25544; Orbit measured: 12 h ago; Source: CelesTrak
+CARD weather          Severe Storm | 4 days ago | Severity: High; Issued: 2026-12-25 06:00 UTC; Issued by: NASA EONET
+CARD fires            Fire | 18 MW · 2026-12-27 | Power: 18 MW; Detected: 2026-12-27 · 01:02 UTC; Confidence: 78%; Satellite: A; Source: NASA FIRMS
+CARD war_zones        UKRAINE WAR | War · 1 headlines | Rating: War (set by hand, not measured); Region: ukraine
+CARD news             National security cases, Abby Choi murder: Hong Kong’s biggest trials of 2026 | SCMP · Hong Kong · 4 min ago | Source: SCMP; Leaning: Hong Kong newsroom; Published: 2026-12-29 04:09 UTC; Place: Hong Kong; Risk words: 1 of 10
+CARD gdelt_events     Virginia, United States | Verbal Cooperation · 12 articles | Kind: Verbal Cooperation; Conflict scale: 0 (from −10 hostile to +10 friendly); Tone of coverage: -7.7; Coverage: 12 articles from 2 sources; Source: GDELT, placed by machine: read the article before relying on it
+CARD live_news        NBC News NOW | New York · United States | From: New York · United States; Kind: Mainstream
+CARD infrastructure   Zaporizhzhia NPP | Enerhodar · Ukraine | Status: Active Conflict Zone; Reactors: 6; Capacity: 5,700 MW; Operator: Energoatom (Russian controlled); Place: Enerhodar · Ukraine
+CARD transit          B | Tram · MBTA (Boston) · 27 km/h | Line: B; Operator: MBTA (Boston); Speed: 27 km/h; Vehicle: 3716-3821; Last heard: 1 min ago
+CARD malware          SteamRat | Amsterdam · Netherlands · DEDIK SERVICES LIMITED | Address: 143.203.216.236; Port: 8090; Kind: C2 panel; Hosted by: DEDIK SERVICES LIMITED; Hosted in: Amsterdam · Netherlands; First listed: 2026-12-28; Last listed: 2026-12-28; Source: ViriBack C2 Tracker
+CARD cyber_attacks    Emotet | Offline · United States | Address: 162.243.103.246; Port: 8080; Status: Offline; Hosted by: DIGITALOCEAN-ASN; Hosted in: Secaucus · United States; First seen: 2022-06-04 21:24 UTC; Last online: 2026-03-07 00:00 UTC; Source: abuse.ch Feodo Tracker
+CARD incidents        Earthquake | Fiji · Magnitude 5.6M, Depth:618.7km | Alert level: Green; Kind: Earthquake; Severity: Magnitude 5.6M, Depth:618.7km; People in reach: 2 thousand in MMI I; Country: Fiji; From: 2026-12-28 07:08 UTC; To: 2026-12-28 07:08 UTC; Source: GDACS
+CARD sat_military     FLTSATCOM 8 (USA 46) | Military Recon · 35,750 km up | Mission: Military Recon; Height: 35,750 km; Speed: 3.08 km/s; One orbit: 23.9 h; Inclination: 12.4°; Launched: 1989; Catalogue number: 20253; Orbit measured: 7 h ago; Source: CelesTrak
+CARD sat_navigation   GPS BIIR-5  (PRN 22) | Navigation · 19,898 km up | Mission: Navigation; Height: 19,898 km; Speed: 3.92 km/s; One orbit: 12.0 h; Inclination: 54.8°; Launched: 2000; Catalogue number: 26407; Orbit measured: 10 h ago; Source: CelesTrak
+CARD sat_comms        STARLINK-4758 | Commercial Comms · 131 km up | Mission: Commercial Comms; Height: 131 km; Speed: 7.83 km/s; One orbit: 87 min; Inclination: 53.1°; Launched: 2022; Catalogue number: 53820; Orbit measured: 5 h ago; Source: CelesTrak
+CARD sat_earth        SKYSAT-C3 | 386 km up | Height: 386 km; Speed: 7.68 km/s; One orbit: 92 min; Inclination: 96.9°; Launched: 2016; Catalogue number: 41774; Orbit measured: 14 h ago; Source: CelesTrak
