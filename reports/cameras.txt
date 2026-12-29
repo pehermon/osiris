@@ -1,0 +1,3 @@
+engine up in 163 ms
+APP flights close up       17 of 20
+76982 cameras from 134 of 147 operators; no answer from: us-central, texas, madrid, iceland, tallinn, delaware, northeast-england, puerto-rico, basque, geneva, chungju, ansan, chile
