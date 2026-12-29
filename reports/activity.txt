@@ -1,0 +1,136 @@
+2026-12-29 06:25:40.813 Df SpringBoard[6392:5391] [com.apple.SpringBoard:StatusBarish] Verify background audio activity for com.pehermon.osiris.uitests.xctrunner, Recording: 0
+2026-12-29 06:25:40.813 Df SpringBoard[6392:5391] [com.apple.SpringBoard:StatusBarish] Verify background audio activity for com.pehermon.osiris.uitests.xctrunner, Recording: 0
+2026-12-29 06:26:10.431 Df chronod[6510:72dd] [com.apple.chrono:descriptor] Queuing extension added events: com.pehermon.osiris::com.pehermon.osiris.widgets
+2026-12-29 06:26:10.431 E  chronod[6510:72dd] [com.apple.chrono:descriptor] Requested to add extension, but purging instead because we shouldn't cache it: <WidgetExtension - identifier: com.pehermon.osiris::com.pehermon.osiris.widgets, version: 5, containerVersion: 5, lastModifiedDate: 2026-12-29T06:19:43Z isApple: false> - isApple? false
+2026-12-29 06:26:10.431 Df chronod[6510:72dd] [com.apple.chrono:descriptor] Purging descriptors for extensions: [com.pehermon.osiris::com.pehermon.osiris.widgets]
+2026-12-29 06:26:10.474 Df chronod[6510:5552] [com.apple.chrono:timeline] Reload requested for com.pehermon.osiris::com.pehermon.osiris.widgets as budgeted: false for reason: extensionChanged
+2026-12-29 06:26:10.777 Df chronod[6510:7005] [com.apple.chrono:replication] Filtering out extension com.pehermon.osiris::com.pehermon.osiris.widgets - no descriptors and not known to replicator
+2026-12-29 06:26:10.897 Df chronod[6510:7005] [com.apple.chrono:replication-verbose] Requesting replication of icons for [com.apple.Preferences, com.apple.Maps, com.apple.news, com.apple.ScreenTimeWidgetApplication, com.apple.mobilecal, com.apple.mobileslideshow, com.pehermon.osiris, com.apple.shortcuts]
+2026-12-29 06:26:10.898 E  chronod[6510:7005] [com.apple.chrono:replication-verbose] Failed to request replication of icons: [com.apple.Preferences, com.apple.Maps, com.apple.news, com.apple.ScreenTimeWidgetApplication, com.apple.mobilecal, com.apple.mobileslideshow, com.pehermon.osiris, com.apple.shortcuts] - ChronoCore.ReplicationService.ReplicationServiceError.missingLocalIcon(com.apple.Prefere
+2026-12-29 06:26:12.401 Df chronod[6510:61fb] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] scheduling query
+2026-12-29 06:26:12.401 Df chronod[6510:61fb] [com.apple.chrono:taskservice] [B6E059CA]: task submitted descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.B6E059CA
+2026-12-29 06:26:12.466 Df chronod[6510:61fb] [com.apple.chrono:taskservice] [B6E059CA]: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.B6E059CA overridden for budget exempt reason: free
+2026-12-29 06:26:12.501 Df chronod[6510:61fb] [com.apple.chrono:taskservice] Add pending task: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.B6E059CA
+2026-12-29 06:26:12.558 Df chronod[6510:61fb] [com.apple.chrono:taskservice] Popped next task of 1: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.B6E059CA from backgroundOpportunistic
+2026-12-29 06:26:12.585 Df chronod[6510:61fb] [com.apple.chrono:taskservice] Remove pending task: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.B6E059CA
+2026-12-29 06:26:12.585 Df chronod[6510:61fb] [com.apple.chrono:taskservice] [B6E059CA]: starting pended task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.B6E059CA; pendingTasks.count = 0
+2026-12-29 06:26:12.585 Df chronod[6510:61fb] [com.apple.chrono:tasksession] [B6E059CA]: start() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.B6E059CA
+2026-12-29 06:26:12.585 Df chronod[6510:61fb] [com.apple.chrono:tasksession] [B6E059CA]: _taskQueue_setup() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.B6E059CA
+2026-12-29 06:26:13.075 Df chronod[6510:61fb] [com.apple.chrono:tasksession] [B6E059CA]: _taskQueue_execute() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.B6E059CA
+2026-12-29 06:26:13.075 Df chronod[6510:61fb] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] performing query - reason: reload descriptors requested by client
+2026-12-29 06:26:13.077 Df chronod[6510:61fb] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] started tracking
+2026-12-29 06:26:13.077 Df chronod[6510:61fb] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] updated with wantsLocation=false container=com.pehermon.osiris
+2026-12-29 06:26:13.993 Df chronod[6510:7005] [com.apple.chrono:tasksession] [B6E059CA]: _taskQueue_evaluate() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.B6E059CA
+2026-12-29 06:26:13.993 Df chronod[6510:61fb] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] stopped tracking
+2026-12-29 06:26:13.994 Df chronod[6510:7005] [com.apple.chrono:tasksession] [B6E059CA]: _taskQueue_teardown() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.B6E059CA
+2026-12-29 06:26:13.994 Df chronod[6510:7005] [com.apple.chrono:tasksession] [B6E059CA]: _taskQueue_complete() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.B6E059CA
+2026-12-29 06:26:13.994 Df chronod[6510:7005] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] query completed
+2026-12-29 06:26:13.994 Df chronod[6510:7005] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] query returned 0 widget descriptors, 0 controls, 1 activities
+2026-12-29 06:26:13.995 Df chronod[6510:7005] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] Found: <CHSLiveActivityDescriptor: 0x107535b00; displayName: 0x0>
+2026-12-29 06:26:14.315 Df chronod[6510:7dbc] [com.apple.chrono:replication] Filtering out extension com.pehermon.osiris::com.pehermon.osiris.widgets - no descriptors and not known to replicator
+2026-12-29 06:27:19.421 Df SpringBoard[6392:5391] [com.apple.SpringBoard:StatusBarish] Verify background audio activity for com.pehermon.osiris, Recording: 0
+2026-12-29 06:27:19.459 Df chronod[6510:7005] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] scheduling query
+2026-12-29 06:27:19.459 Df chronod[6510:7005] [com.apple.chrono:taskservice] [748905B6]: task submitted descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.748905B6
+2026-12-29 06:27:19.495 Df chronod[6510:7005] [com.apple.chrono:taskservice] [748905B6]: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.748905B6 overridden for budget exempt reason: free
+2026-12-29 06:27:19.495 Df chronod[6510:7dbc] [com.apple.chrono:taskservice] Add pending task: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.748905B6
+2026-12-29 06:27:19.497 Df chronod[6510:7dbc] [com.apple.chrono:taskservice] Popped next task of 1: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.748905B6 from backgroundOpportunistic
+2026-12-29 06:27:19.498 Df chronod[6510:7dbc] [com.apple.chrono:taskservice] Remove pending task: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.748905B6
+2026-12-29 06:27:19.498 Df chronod[6510:7dbc] [com.apple.chrono:taskservice] [748905B6]: starting pended task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.748905B6; pendingTasks.count = 0
+2026-12-29 06:27:19.499 Df chronod[6510:72dd] [com.apple.chrono:tasksession] [748905B6]: start() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.748905B6
+2026-12-29 06:27:19.499 Df chronod[6510:72dd] [com.apple.chrono:tasksession] [748905B6]: _taskQueue_setup() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.748905B6
+2026-12-29 06:27:19.553 Df chronod[6510:72dd] [com.apple.chrono:tasksession] [748905B6]: _taskQueue_execute() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.748905B6
+2026-12-29 06:27:19.553 Df chronod[6510:72dd] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] performing query - reason: reload descriptors requested by client
+2026-12-29 06:27:19.554 Df chronod[6510:72dd] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] started tracking
+2026-12-29 06:27:19.554 Df chronod[6510:72dd] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] updated with wantsLocation=false container=com.pehermon.osiris
+2026-12-29 06:27:19.573 Df chronod[6510:7005] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] stopped tracking
+2026-12-29 06:27:19.573 Df chronod[6510:7dbc] [com.apple.chrono:tasksession] [748905B6]: _taskQueue_evaluate() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.748905B6
+2026-12-29 06:27:19.573 Df chronod[6510:7dbc] [com.apple.chrono:tasksession] [748905B6]: _taskQueue_teardown() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.748905B6
+2026-12-29 06:27:19.573 Df chronod[6510:72dd] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] query completed
+2026-12-29 06:27:19.573 Df chronod[6510:7dbc] [com.apple.chrono:tasksession] [748905B6]: _taskQueue_complete() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.748905B6
+2026-12-29 06:27:19.574 Df chronod[6510:72dd] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] query returned 0 widget descriptors, 0 controls, 1 activities
+2026-12-29 06:27:19.575 Df chronod[6510:72dd] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] Found: <CHSLiveActivityDescriptor: 0x107534180; displayName: 0x0>
+2026-12-29 06:28:57.834 Df SpringBoard[6392:5391] [com.apple.SpringBoard:StatusBarish] Verify background audio activity for com.pehermon.osiris, Recording: 0
+2026-12-29 06:30:08.000 Df chronod[6510:d446] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] scheduling query
+2026-12-29 06:30:08.000 Df chronod[6510:d446] [com.apple.chrono:taskservice] [DEBFB41D]: task submitted descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.DEBFB41D
+2026-12-29 06:30:08.016 Df chronod[6510:d446] [com.apple.chrono:taskservice] [DEBFB41D]: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.DEBFB41D overridden for budget exempt reason: free
+2026-12-29 06:30:08.017 Df chronod[6510:d75f] [com.apple.chrono:taskservice] Add pending task: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.DEBFB41D
+2026-12-29 06:30:08.020 Df chronod[6510:d75f] [com.apple.chrono:taskservice] Popped next task of 1: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.DEBFB41D from backgroundOpportunistic
+2026-12-29 06:30:08.020 Df chronod[6510:d75f] [com.apple.chrono:taskservice] Remove pending task: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.DEBFB41D
+2026-12-29 06:30:08.021 Df chronod[6510:d75f] [com.apple.chrono:taskservice] [DEBFB41D]: starting pended task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.DEBFB41D; pendingTasks.count = 0
+2026-12-29 06:30:08.021 Df chronod[6510:d760] [com.apple.chrono:tasksession] [DEBFB41D]: start() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.DEBFB41D
+2026-12-29 06:30:08.021 Df chronod[6510:d760] [com.apple.chrono:tasksession] [DEBFB41D]: _taskQueue_setup() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.DEBFB41D
+2026-12-29 06:30:08.075 Df chronod[6510:d760] [com.apple.chrono:tasksession] [DEBFB41D]: _taskQueue_execute() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.DEBFB41D
+2026-12-29 06:30:08.076 Df chronod[6510:d760] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] performing query - reason: reload descriptors requested by client
+2026-12-29 06:30:08.077 Df chronod[6510:d760] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] started tracking
+2026-12-29 06:30:08.078 Df chronod[6510:d760] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] updated with wantsLocation=false container=com.pehermon.osiris
+2026-12-29 06:30:08.099 Df chronod[6510:d75f] [com.apple.chrono:tasksession] [DEBFB41D]: _taskQueue_evaluate() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.DEBFB41D
+2026-12-29 06:30:08.099 Df chronod[6510:d75f] [com.apple.chrono:tasksession] [DEBFB41D]: _taskQueue_teardown() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.DEBFB41D
+2026-12-29 06:30:08.099 Df chronod[6510:d75f] [com.apple.chrono:tasksession] [DEBFB41D]: _taskQueue_complete() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.DEBFB41D
+2026-12-29 06:30:08.100 Df chronod[6510:d760] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] query completed
+2026-12-29 06:30:08.100 Df chronod[6510:d446] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] stopped tracking
+2026-12-29 06:30:08.100 Df chronod[6510:d760] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] query returned 0 widget descriptors, 0 controls, 1 activities
+2026-12-29 06:30:08.101 Df chronod[6510:d760] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] Found: <CHSLiveActivityDescriptor: 0x107534b40; displayName: 0x0>
+2026-12-29 06:32:05.553 Df SpringBoard[6392:5391] [com.apple.SpringBoard:StatusBarish] Verify background audio activity for com.pehermon.osiris, Recording: 0
+2026-12-29 06:32:06.679 Df chronod[6510:f15d] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] scheduling query
+2026-12-29 06:32:06.679 Df chronod[6510:f15d] [com.apple.chrono:taskservice] [A4493A91]: task submitted descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.A4493A91
+2026-12-29 06:32:06.694 Df chronod[6510:f15d] [com.apple.chrono:taskservice] [A4493A91]: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.A4493A91 overridden for budget exempt reason: free
+2026-12-29 06:32:06.695 Df chronod[6510:f15d] [com.apple.chrono:taskservice] Add pending task: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.A4493A91
+2026-12-29 06:32:06.696 Df chronod[6510:f15d] [com.apple.chrono:taskservice] Popped next task of 1: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.A4493A91 from backgroundOpportunistic
+2026-12-29 06:32:06.696 Df chronod[6510:f15d] [com.apple.chrono:taskservice] Remove pending task: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.A4493A91
+2026-12-29 06:32:06.697 Df chronod[6510:f15d] [com.apple.chrono:taskservice] [A4493A91]: starting pended task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.A4493A91; pendingTasks.count = 0
+2026-12-29 06:32:06.697 Df chronod[6510:f15d] [com.apple.chrono:tasksession] [A4493A91]: start() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.A4493A91
+2026-12-29 06:32:06.697 Df chronod[6510:f15d] [com.apple.chrono:tasksession] [A4493A91]: _taskQueue_setup() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.A4493A91
+2026-12-29 06:32:06.802 Df chronod[6510:f15d] [com.apple.chrono:tasksession] [A4493A91]: _taskQueue_execute() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.A4493A91
+2026-12-29 06:32:06.802 Df chronod[6510:f15d] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] performing query - reason: reload descriptors requested by client
+2026-12-29 06:32:06.803 Df chronod[6510:f15d] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] started tracking
+2026-12-29 06:32:06.803 Df chronod[6510:f15d] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] updated with wantsLocation=false container=com.pehermon.osiris
+2026-12-29 06:32:06.834 Df chronod[6510:f04b] [com.apple.chrono:tasksession] [A4493A91]: _taskQueue_evaluate() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.A4493A91
+2026-12-29 06:32:06.835 Df chronod[6510:f04b] [com.apple.chrono:tasksession] [A4493A91]: _taskQueue_teardown() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.A4493A91
+2026-12-29 06:32:06.836 Df chronod[6510:efc0] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] query completed
+2026-12-29 06:32:06.836 Df chronod[6510:efcd] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] stopped tracking
+2026-12-29 06:32:06.836 Df chronod[6510:f04b] [com.apple.chrono:tasksession] [A4493A91]: _taskQueue_complete() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.A4493A91
+2026-12-29 06:32:06.836 Df chronod[6510:efc0] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] query returned 0 widget descriptors, 0 controls, 1 activities
+2026-12-29 06:32:06.838 Df chronod[6510:efc0] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] Found: <CHSLiveActivityDescriptor: 0x107512e80; displayName: 0x0>
+2026-12-29 06:35:24.633 Df chronod[6510:13820] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] scheduling query
+2026-12-29 06:35:24.634 Df chronod[6510:13820] [com.apple.chrono:taskservice] [6F09E74F]: task submitted descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.6F09E74F
+2026-12-29 06:35:24.706 Df chronod[6510:13820] [com.apple.chrono:taskservice] [6F09E74F]: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.6F09E74F overridden for budget exempt reason: free
+2026-12-29 06:35:24.735 Df chronod[6510:13820] [com.apple.chrono:taskservice] Add pending task: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.6F09E74F
+2026-12-29 06:35:24.736 Df chronod[6510:13820] [com.apple.chrono:taskservice] Popped next task of 1: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.6F09E74F from backgroundOpportunistic
+2026-12-29 06:35:24.736 Df chronod[6510:13820] [com.apple.chrono:taskservice] Remove pending task: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.6F09E74F
+2026-12-29 06:35:24.736 Df chronod[6510:13820] [com.apple.chrono:taskservice] [6F09E74F]: starting pended task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.6F09E74F; pendingTasks.count = 0
+2026-12-29 06:35:24.736 Df chronod[6510:138a9] [com.apple.chrono:tasksession] [6F09E74F]: start() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.6F09E74F
+2026-12-29 06:35:24.736 Df chronod[6510:138a9] [com.apple.chrono:tasksession] [6F09E74F]: _taskQueue_setup() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.6F09E74F
+2026-12-29 06:35:24.799 Df chronod[6510:138a9] [com.apple.chrono:tasksession] [6F09E74F]: _taskQueue_execute() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.6F09E74F
+2026-12-29 06:35:24.799 Df chronod[6510:138a9] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] performing query - reason: reload descriptors requested by client
+2026-12-29 06:35:24.800 Df chronod[6510:138a9] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] started tracking
+2026-12-29 06:35:24.800 Df chronod[6510:138a9] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] updated with wantsLocation=false container=com.pehermon.osiris
+2026-12-29 06:35:24.814 Df SpringBoard[6392:5391] [com.apple.SpringBoard:StatusBarish] Verify background audio activity for com.pehermon.osiris, Recording: 0
+2026-12-29 06:35:24.842 Df chronod[6510:13820] [com.apple.chrono:tasksession] [6F09E74F]: _taskQueue_evaluate() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.6F09E74F
+2026-12-29 06:35:24.843 Df chronod[6510:12788] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] stopped tracking
+2026-12-29 06:35:24.843 Df chronod[6510:13820] [com.apple.chrono:tasksession] [6F09E74F]: _taskQueue_teardown() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.6F09E74F
+2026-12-29 06:35:24.843 Df chronod[6510:13820] [com.apple.chrono:tasksession] [6F09E74F]: _taskQueue_complete() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.6F09E74F
+2026-12-29 06:35:24.844 Df chronod[6510:13820] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] query completed
+2026-12-29 06:35:24.844 Df chronod[6510:13820] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] query returned 0 widget descriptors, 0 controls, 1 activities
+2026-12-29 06:35:24.844 Df chronod[6510:13820] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] Found: <CHSLiveActivityDescriptor: 0x10754edc0; displayName: 0x0>
+2026-12-29 06:37:56.982 Df SpringBoard[6392:5391] [com.apple.SpringBoard:StatusBarish] Verify background audio activity for com.pehermon.osiris, Recording: 0
+2026-12-29 06:38:38.675 Df chronod[6510:15115] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] scheduling query
+2026-12-29 06:38:38.675 Df chronod[6510:15115] [com.apple.chrono:taskservice] [FC428106]: task submitted descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.FC428106
+2026-12-29 06:38:38.708 Df chronod[6510:15115] [com.apple.chrono:taskservice] [FC428106]: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.FC428106 overridden for budget exempt reason: free
+2026-12-29 06:38:38.709 Df chronod[6510:154c4] [com.apple.chrono:taskservice] Add pending task: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.FC428106
+2026-12-29 06:38:38.709 Df chronod[6510:154c4] [com.apple.chrono:taskservice] Popped next task of 1: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.FC428106 from backgroundOpportunistic
+2026-12-29 06:38:38.709 Df chronod[6510:154c4] [com.apple.chrono:taskservice] Remove pending task: descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.FC428106
+2026-12-29 06:38:38.710 Df chronod[6510:154c4] [com.apple.chrono:taskservice] [FC428106]: starting pended task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.FC428106; pendingTasks.count = 0
+2026-12-29 06:38:38.710 Df chronod[6510:154c4] [com.apple.chrono:tasksession] [FC428106]: start() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.FC428106
+2026-12-29 06:38:38.711 Df chronod[6510:154c4] [com.apple.chrono:tasksession] [FC428106]: _taskQueue_setup() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.FC428106
+2026-12-29 06:38:38.811 Df chronod[6510:154c4] [com.apple.chrono:tasksession] [FC428106]: _taskQueue_execute() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.FC428106
+2026-12-29 06:38:38.811 Df chronod[6510:154c4] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] performing query - reason: reload descriptors requested by client
+2026-12-29 06:38:38.812 Df chronod[6510:154c4] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] started tracking
+2026-12-29 06:38:38.813 Df chronod[6510:154c4] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] updated with wantsLocation=false container=com.pehermon.osiris
+2026-12-29 06:38:38.919 Df chronod[6510:138a9] [com.apple.chrono:tasksession] [FC428106]: _taskQueue_evaluate() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.FC428106
+2026-12-29 06:38:38.919 Df chronod[6510:138a9] [com.apple.chrono:tasksession] [FC428106]: _taskQueue_teardown() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.FC428106
+2026-12-29 06:38:38.919 Df chronod[6510:13add] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] query completed
+2026-12-29 06:38:38.920 Df chronod[6510:15115] [com.apple.chrono:location] [ext:com.pehermon.osiris::com.pehermon.osiris.widgets] stopped tracking
+2026-12-29 06:38:38.921 Df chronod[6510:138a9] [com.apple.chrono:tasksession] [FC428106]: _taskQueue_complete() with task descriptor<com.pehermon.osiris::com.pehermon.osiris.widgets>.FC428106
+2026-12-29 06:38:38.923 Df chronod[6510:13add] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] query returned 0 widget descriptors, 0 controls, 1 activities
+2026-12-29 06:38:38.925 Df chronod[6510:13add] [com.apple.chrono:descriptor] [com.pehermon.osiris::com.pehermon.osiris.widgets] Found: <CHSLiveActivityDescriptor: 0x10754c900; displayName: 0x0>
+2026-12-29 06:40:19.032 Df SpringBoard[6392:5391] [com.apple.SpringBoard:StatusBarish] Verify background audio activity for com.pehermon.osiris, Recording: 0
