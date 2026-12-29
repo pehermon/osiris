@@ -29,7 +29,12 @@ jobs:
         run: |
           curl -fsSL --retry 3 -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.zip
           echo "a2e905fb68446e9bb4008cdfe2e13e3f176d0cbcca828b71770f8e53fca91b73  /tmp/xcodegen.zip" | shasum -a 256 -c
-          unzip -q /tmp/xcodegen.zip -d /tmp && cd ios && /tmp/xcodegen/bin/xcodegen generate
+          unzip -q /tmp/xcodegen.zip -d /tmp && cd ios
+          sed -i '' 's/MARKETING_VERSION: "1.0"/MARKETING_VERSION: "1.0.${{ github.run_number }}"/; s/CURRENT_PROJECT_VERSION: "1"/CURRENT_PROJECT_VERSION: "${{ github.run_number }}"/' project.yml
+          /tmp/xcodegen/bin/xcodegen generate
+          # The same project, ready to open in Xcode without anything else installed.
+          mkdir -p ../out ../pack/Osiris && cp ../LICENSE README.md project.yml ../pack/Osiris/ && cp -R Osiris.xcodeproj App Widgets Shared UITests OsirisCore ../pack/Osiris/
+          mkdir ../pack/Osiris/engine && cp -R engine/dist ../pack/Osiris/engine/ && (cd ../pack && zip -qry ../out/Osiris-Xcode.zip Osiris)
       - name: Build
         run: |
           set -o pipefail
@@ -39,7 +44,7 @@ jobs:
         run: |
           mkdir -p out/Payload && cp -R ios/build/Build/Products/Release-iphoneos/Osiris.app out/Payload/
           (cd out && zip -qry Osiris.ipa Payload) && cp ios/App/Assets.xcassets/AppIcon.appiconset/icon.png out/icon.png
-          node ios/source.mjs "$GITHUB_REPOSITORY" "1.0.${{ github.run_number }}" "$(stat -f %z out/Osiris.ipa)" out/source.json
+          node ios/source.mjs "$GITHUB_REPOSITORY" "1.0.${{ github.run_number }}" "$(stat -f %z out/Osiris.ipa)" "$(plutil -extract CFBundleIdentifier raw out/Payload/Osiris.app/Info.plist)" out/source.json
           rm -rf out/Payload; ls -la out
       - uses: actions/upload-artifact@v4
         with: { name: app, path: out, retention-days: 14, overwrite: true }

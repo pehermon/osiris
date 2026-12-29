@@ -27,7 +27,18 @@ public source itself.
 `.github/workflows/ios.yml` does all of it on every push to `iphone`, takes
 pictures of each screen on a simulated iPhone 16, and publishes the app.
 
-## Install on an iPhone, free
+## Install on an iPhone with Xcode, free
+
+1. Download `Osiris-Xcode.zip` from the release named "Osiris for iPhone",
+   open it, and open `Osiris.xcodeproj`.
+2. In Xcode, Settings, Accounts, add your Apple Account.
+3. Pick your Personal Team under Signing & Capabilities for both targets,
+   Osiris and OsirisWidgets.
+4. Connect the iPhone, choose it at the top, and press Run.
+
+A free Apple Account signs for seven days; press Run again to renew it.
+
+## Install on an iPhone with SideStore, free
 
 1. Install [SideStore](https://sidestore.io) once, with a computer and a cable.
 2. In SideStore, open Sources and add

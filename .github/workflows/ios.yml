@@ -93,7 +93,7 @@ jobs:
         with: { name: app, path: out }
       - run: |
           gh release view iphone --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create iphone --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Osiris for iPhone" --notes "Install with SideStore: add this address as a source and it brings the updates too. https://github.com/$GITHUB_REPOSITORY/releases/download/iphone/source.json"
-          gh release upload iphone out/Osiris.ipa out/icon.png out/source.json --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload iphone out/Osiris.ipa out/Osiris-Xcode.zip out/icon.png out/source.json --clobber --repo "$GITHUB_REPOSITORY"
 
   # Reports on a branch of their own, where they can be read without downloading archives.
   report:
